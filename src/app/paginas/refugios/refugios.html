@@ -1,0 +1,63 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Refugios</span>
+    </nav>
+    <p class="antetitulo">Alojamiento de montaña</p>
+    <h1>Refugios del club</h1>
+    <p class="cabecera-pagina__texto">
+      Seis refugios ficticios asociados a las rutas del catálogo. Consulta capacidad, agua y
+      servicios antes de planificar una etapa.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor">
+    <div class="refugios__buscador">
+      <app-buscador
+        [valor]="texto()"
+        [etiqueta]="'Buscar refugios'"
+        placeholder="Buscar por nombre o ubicación…"
+        idCampo="buscador-refugios"
+        (valorChange)="texto.set($event)"
+      />
+    </div>
+
+    @if (servicio.cargando()) {
+      <app-indicador-carga mensaje="Cargando refugios desde el servidor…" />
+    } @else if (servicio.error()) {
+      <app-mensaje-error [mensaje]="servicio.error()!" (reintentar)="recargar()" />
+    } @else if (servicio.vacio()) {
+      <app-estado-vacio
+        titulo="No hay refugios publicados"
+        texto="El club está actualizando la información de alojamientos. Vuelve pronto."
+        icono="🏚️"
+      />
+    } @else if (filtrados().length === 0) {
+      <app-estado-vacio
+        titulo="Ningún refugio coincide con la búsqueda"
+        texto="Prueba con otro nombre o borra el texto para ver todos los refugios."
+        icono="🔎"
+      >
+        <button type="button" class="btn btn--secundario" (click)="texto.set('')">
+          Ver todos los refugios
+        </button>
+      </app-estado-vacio>
+    } @else {
+      <p class="refugios__resumen">
+        <strong>{{ filtrados().length }}</strong> refugios disponibles
+      </p>
+      <div class="rejilla rejilla--3">
+        @for (refugio of filtrados(); track refugio.id) {
+          <app-tarjeta-refugio
+            [refugio]="refugio"
+            [senderoNombre]="nombreSendero(refugio.senderoId)"
+          />
+        }
+      </div>
+    }
+  </div>
+</section>

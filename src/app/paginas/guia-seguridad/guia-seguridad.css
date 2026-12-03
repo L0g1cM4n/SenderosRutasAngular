@@ -1,0 +1,232 @@
+.cabecera-pagina {
+  background:
+    linear-gradient(180deg, rgba(23, 61, 50, 0.94), rgba(23, 61, 50, 0.8)),
+    url('/imagenes/fallback-hero.svg') center / cover no-repeat;
+  color: var(--blanco);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.cabecera-pagina h1 {
+  color: var(--blanco);
+  margin-bottom: 0.5rem;
+}
+
+.cabecera-pagina__texto {
+  max-width: 64ch;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+  color: rgba(221, 235, 221, 0.8);
+}
+
+.migas a {
+  color: rgba(221, 235, 221, 0.95);
+}
+
+.guia {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.guia__indice {
+  position: sticky;
+  top: calc(var(--nav-alto) + 1rem);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.2rem;
+}
+
+.guia__indice h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--texto-suave);
+  font-family: var(--fuente-cuerpo);
+  margin-bottom: 0.8rem;
+}
+
+.guia__indice ol {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.guia__indice a {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.guia__indice a:hover {
+  color: var(--verde);
+  text-decoration: underline;
+}
+
+.guia__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.guia__bloque {
+  scroll-margin-top: calc(var(--nav-alto) + 1rem);
+}
+
+.consejo {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  box-shadow: var(--sombra-sm);
+}
+
+.consejo__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.consejo__icono {
+  font-size: 2rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.consejo__numero {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--naranja-oscuro);
+}
+
+.consejo h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.consejo__resumen {
+  font-size: 1.02rem;
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+.consejo ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.guia__bloque > h2 {
+  margin-bottom: 1rem;
+}
+
+.tabla-envoltorio {
+  overflow-x: auto;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 520px;
+}
+
+caption {
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+}
+
+thead th {
+  background: var(--verde-claro);
+  color: var(--bosque);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.checklist li {
+  position: relative;
+  padding: 0.8rem 1rem 0.8rem 2.8rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.checklist li:last-child {
+  border-bottom: 0;
+}
+
+.checklist li::before {
+  content: '☐';
+  position: absolute;
+  left: 1rem;
+  color: var(--verde);
+  font-size: 1.1rem;
+}
+
+.pasos {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.2rem 1.2rem 1.2rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.guia__nota {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  margin-top: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .guia {
+    grid-template-columns: 1fr;
+  }
+
+  .guia__indice {
+    position: static;
+  }
+}

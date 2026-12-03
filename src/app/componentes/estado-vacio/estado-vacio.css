@@ -1,0 +1,26 @@
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+  background: var(--blanco);
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--radio-lg);
+}
+
+.vacio__icono {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.vacio h3 {
+  margin: 0;
+}
+
+.vacio p {
+  max-width: 48ch;
+  color: var(--texto-suave);
+  margin: 0 0 0.5rem;
+}

@@ -1,0 +1,30 @@
+<section class="seccion seccion--beige error-404">
+  <div class="contenedor error-404__caja">
+    <p class="error-404__codigo" aria-hidden="true">404</p>
+    <p class="antetitulo">Ruta no encontrada</p>
+    <h1>Te has salido del sendero</h1>
+    <p class="error-404__texto">
+      No existe ninguna página en la dirección que has solicitado. Puede que el enlace esté mal
+      escrito, que la ruta haya cambiado o que la vista beta esté desactivada.
+    </p>
+
+    <p class="error-404__url">
+      URL solicitada: <code>{{ urlSolicitada }}</code>
+    </p>
+
+    <div class="fila error-404__acciones">
+      <a class="btn btn--primario" routerLink="/">Volver al inicio</a>
+      <a class="btn btn--secundario" routerLink="/senderos">Ver senderos</a>
+      <a class="btn btn--secundario" routerLink="/guia">Guía de seguridad</a>
+    </div>
+
+    <div class="error-404__sugerencias">
+      <h2>Quizá buscabas…</h2>
+      <ul>
+        <li><a routerLink="/senderos/canon-viento">Cañón del Viento</a></li>
+        <li><a routerLink="/refugios">Refugios del club</a></li>
+        <li><a routerLink="/contacto">Contactar con el club</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

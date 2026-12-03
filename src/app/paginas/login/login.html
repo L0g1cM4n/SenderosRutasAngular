@@ -1,0 +1,148 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Acceso</span>
+    </nav>
+    <p class="antetitulo">Área de socios</p>
+    <h1>Accede al club</h1>
+    <p class="cabecera-pagina__texto">
+      Inicia sesión para consultar tus favoritos y planificar salidas. La autenticación es
+      demostrativa: no existe un servidor de identidad real.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor login">
+    <div class="login__principal">
+      @if (authState.autenticado()) {
+        <div class="tarjeta sesion">
+          <span class="sesion__avatar" aria-hidden="true">{{ authState.nombre().charAt(0) }}</span>
+          <h2>Hola, {{ authState.nombre() }}</h2>
+          <p>
+            Has iniciado sesión como <strong>{{ authState.usuario()?.rol }}</strong> con el correo
+            {{ authState.usuario()?.correo }}.
+          </p>
+          <div class="fila">
+            <a class="btn btn--primario" routerLink="/favoritos">Ver mis favoritos</a>
+            <a class="btn btn--secundario" routerLink="/senderos">Explorar senderos</a>
+            <button type="button" class="btn btn--peligro" (click)="cerrarSesion()">
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="tarjeta formulario-login">
+          <h2>Iniciar sesión</h2>
+          <p class="formulario-login__intro">
+            Usa una de las cuentas de demostración de la derecha o escribe las credenciales
+            manualmente.
+          </p>
+
+          @if (error()) {
+            <div class="alerta alerta--error" role="alert">
+              <span aria-hidden="true">⚠️</span>
+              <p>{{ error() }}</p>
+            </div>
+          }
+
+          <form (submit)="enviar($event)" novalidate>
+            <div class="campo">
+              <label for="login-correo">Correo electrónico</label>
+              <input
+                id="login-correo"
+                class="control"
+                type="email"
+                autocomplete="username"
+                [value]="correo()"
+                (input)="actualizarCorreo($event)"
+                [attr.aria-invalid]="error() ? 'true' : null"
+                placeholder="visitante@cumbre.demo"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="login-clave">Contraseña</label>
+              <div class="campo__clave">
+                <input
+                  id="login-clave"
+                  class="control"
+                  [type]="mostrarClave() ? 'text' : 'password'"
+                  autocomplete="current-password"
+                  [value]="clave()"
+                  (input)="actualizarClave($event)"
+                  placeholder="cumbre2026"
+                />
+                <button
+                  type="button"
+                  class="campo__ojo"
+                  (click)="mostrarClave.set(!mostrarClave())"
+                  [attr.aria-label]="mostrarClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                  [attr.aria-pressed]="mostrarClave()"
+                >
+                  {{ mostrarClave() ? '🙈' : '👁️' }}
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primario btn--bloque">Entrar</button>
+          </form>
+
+          <p class="formulario-login__aviso">{{ aviso }}</p>
+        </div>
+      }
+
+      <div class="tarjeta beta">
+        <div class="beta__cabecera">
+          <div>
+            <h3>Vista beta · Mapa 3D</h3>
+            <p>
+              La ruta <code>/mapa-3d</code> está protegida con <code>canMatch</code>. Si la beta
+              está desactivada, la navegación termina en la página 404.
+            </p>
+          </div>
+          <span class="chip" [class.chip--naranja]="config.beta()">
+            {{ config.beta() ? 'Activada' : 'Desactivada' }}
+          </span>
+        </div>
+        <div class="fila">
+          <button type="button" class="btn btn--secundario btn--pequeno" (click)="alternarBeta()">
+            {{ config.beta() ? 'Desactivar beta' : 'Activar beta' }}
+          </button>
+          @if (config.beta()) {
+            <a class="btn btn--pequeno" routerLink="/mapa-3d">Abrir mapa 3D</a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <aside class="login__demo">
+      <div class="tarjeta demo">
+        <h2>Cuentas de demostración</h2>
+        <p>Credenciales públicas incluidas a propósito para probar la aplicación.</p>
+
+        @for (cuenta of cuentas; track cuenta.correo) {
+          <article class="demo__cuenta">
+            <div>
+              <strong>{{ cuenta.usuario.nombre }}</strong>
+              <span class="chip chip--contorno">{{ cuenta.usuario.rol }}</span>
+            </div>
+            <p>{{ cuenta.descripcion }}</p>
+            <code>{{ cuenta.correo }}</code>
+            <code>{{ cuenta.clave }}</code>
+            <button type="button" class="btn btn--secundario btn--pequeno" (click)="usarCuenta(cuenta)">
+              Usar esta cuenta
+            </button>
+          </article>
+        }
+
+        <p class="demo__nota">
+          No hay contraseñas reales ni datos personales. No reutilices estas credenciales en
+          otros servicios.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>

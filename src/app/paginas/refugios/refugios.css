@@ -1,0 +1,46 @@
+.cabecera-pagina {
+  background:
+    linear-gradient(180deg, rgba(23, 61, 50, 0.92), rgba(23, 61, 50, 0.8)),
+    url('/imagenes/fallback-refugio.svg') center / cover no-repeat;
+  color: var(--blanco);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.cabecera-pagina h1 {
+  color: var(--blanco);
+  margin-bottom: 0.5rem;
+}
+
+.cabecera-pagina__texto {
+  max-width: 62ch;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+  color: rgba(221, 235, 221, 0.8);
+}
+
+.migas a {
+  color: rgba(221, 235, 221, 0.95);
+}
+
+.refugios__buscador {
+  max-width: 480px;
+  margin-bottom: 1.5rem;
+}
+
+.refugios__resumen {
+  color: var(--texto-suave);
+  margin-bottom: 1.2rem;
+}
+
+.refugios__resumen strong {
+  color: var(--bosque);
+  font-size: 1.1rem;
+}

@@ -1,0 +1,83 @@
+@if (sendero(); as ruta) {
+  <section class="detalle-hero">
+    <app-imagen-con-fallback
+      class="detalle-hero__fondo"
+      [src]="ruta.imagen"
+      [alt]="'Paisaje del sendero ' + ruta.nombre"
+      [prioridad]="true"
+    />
+    <div class="detalle-hero__velo" aria-hidden="true"></div>
+
+    <div class="contenedor detalle-hero__contenido">
+      <nav class="migas" aria-label="Migas de pan">
+        <a routerLink="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/senderos">Senderos</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ ruta.nombre }}</span>
+      </nav>
+
+      <div class="detalle-hero__texto">
+        <div>
+          <p class="antetitulo detalle-hero__region">{{ ruta.region }}</p>
+          <h1>{{ ruta.nombre }}</h1>
+          <ul class="detalle-hero__datos" aria-label="Resumen del sendero">
+            <li><span aria-hidden="true">📏</span> {{ ruta.distanciaKm }} km</li>
+            <li><span aria-hidden="true">⏱️</span> {{ ruta.duracionHoras }} h</li>
+            <li><span aria-hidden="true">⛰️</span> +{{ ruta.desnivelM }} m</li>
+            <li>
+              <span class="chip chip--dificultad-{{ ruta.dificultad }}">
+                Dificultad {{ ruta.dificultad }}
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="detalle-hero__acciones">
+          <button
+            type="button"
+            class="btn btn--claro"
+            [class.detalle-hero__favorito--activo]="favoritos.esFavorito(ruta.id)"
+            [attr.aria-pressed]="favoritos.esFavorito(ruta.id)"
+            (click)="alternarFavorito()"
+          >
+            {{ favoritos.esFavorito(ruta.id) ? '♥ En favoritos' : '♡ Guardar favorito' }}
+          </button>
+          <a class="btn btn--primario" [routerLink]="['/senderos', ruta.id, 'planear']">
+            Planificar salida
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenedor">
+    <nav class="pestanas" aria-label="Secciones del sendero">
+      <a
+        [routerLink]="['/senderos', ruta.id]"
+        routerLinkActive="activa"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Resumen
+      </a>
+      <a [routerLink]="['/senderos', ruta.id, 'fotos']" routerLinkActive="activa">Fotos</a>
+      <a [routerLink]="['/senderos', ruta.id, 'mapa']" routerLinkActive="activa">Mapa</a>
+      <a [routerLink]="['/senderos', ruta.id, 'opiniones']" routerLinkActive="activa">Opiniones</a>
+      <a [routerLink]="['/senderos', ruta.id, 'planear']" routerLinkActive="activa">Planear</a>
+    </nav>
+  </div>
+
+  <router-outlet />
+} @else {
+  <section class="seccion">
+    <div class="contenedor">
+      <app-estado-vacio
+        titulo="Este sendero no existe"
+        [texto]="'No hemos encontrado la ruta con identificador «' + id() + '». Puede que haya cambiado de nombre o que el enlace esté mal escrito.'"
+        icono="🗺️"
+      >
+        <a class="btn btn--secundario" routerLink="/senderos">Volver al catálogo</a>
+      </app-estado-vacio>
+    </div>
+  </section>
+}

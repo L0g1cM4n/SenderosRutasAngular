@@ -1,0 +1,134 @@
+.detalle-hero {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  color: var(--blanco);
+  overflow: hidden;
+}
+
+.detalle-hero__fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.detalle-hero__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 61, 50, 0.15) 0%, rgba(23, 61, 50, 0.82) 100%);
+}
+
+.detalle-hero__contenido {
+  position: relative;
+  z-index: 1;
+  padding-block: 2rem 2.2rem;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.8rem;
+  color: rgba(221, 235, 221, 0.8);
+  flex-wrap: wrap;
+}
+
+.migas a {
+  color: rgba(221, 235, 221, 0.95);
+}
+
+.detalle-hero__region {
+  color: var(--naranja);
+}
+
+.detalle-hero h1 {
+  color: var(--blanco);
+  margin-bottom: 0.7rem;
+  max-width: 20ch;
+}
+
+.detalle-hero__datos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.3rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.detalle-hero__datos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.detalle-hero__texto {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.detalle-hero__acciones {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.detalle-hero__favorito--activo {
+  background: var(--naranja);
+  color: #2b1708;
+}
+
+.pestanas {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--borde);
+  margin-top: -1px;
+  background: var(--beige);
+  position: sticky;
+  top: var(--nav-alto);
+  z-index: 20;
+}
+
+.pestanas a {
+  padding: 1rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.pestanas a:hover {
+  color: var(--bosque);
+  background: rgba(47, 107, 80, 0.06);
+}
+
+.pestanas a.activa {
+  color: var(--bosque);
+  border-bottom-color: var(--naranja);
+}
+
+@media (max-width: 700px) {
+  .detalle-hero {
+    min-height: 420px;
+  }
+
+  .detalle-hero__acciones {
+    width: 100%;
+  }
+
+  .detalle-hero__acciones .btn {
+    flex: 1;
+  }
+}

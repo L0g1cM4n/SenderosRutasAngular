@@ -1,0 +1,46 @@
+@if (sendero(); as ruta) {
+  <section class="seccion seccion--beige">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div>
+          <p class="antetitulo">Galería</p>
+          <h2>Fotografías de {{ ruta.nombre }}</h2>
+          <p>Imágenes de ejemplo del paisaje y del entorno de la ruta. Pulsa para ampliar.</p>
+        </div>
+        <span class="chip chip--contorno">{{ ruta.fotos.length }} fotografías</span>
+      </div>
+
+      <div class="galeria">
+        @for (foto of ruta.fotos; track foto.url) {
+          <button
+            type="button"
+            class="galeria__item"
+            [attr.aria-label]="'Ampliar fotografía: ' + foto.alt"
+            (click)="abrir(foto)"
+          >
+            <app-imagen-con-fallback [src]="foto.url" [alt]="foto.alt" />
+            <span class="galeria__zoom" aria-hidden="true">⤢</span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (activa(); as foto) {
+    <div
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Fotografía ampliada"
+      (click)="cerrar()"
+    >
+      <div class="lightbox__contenido" (click)="$event.stopPropagation()">
+        <button type="button" class="lightbox__cerrar" (click)="cerrar()" aria-label="Cerrar fotografía" autofocus>
+          ✕
+        </button>
+        <app-imagen-con-fallback [src]="foto.url" [alt]="foto.alt" [prioridad]="true" />
+        <p>{{ foto.alt }}</p>
+      </div>
+    </div>
+  }
+}

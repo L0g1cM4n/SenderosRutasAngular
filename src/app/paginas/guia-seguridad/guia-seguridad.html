@@ -1,0 +1,148 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Guía de seguridad</span>
+    </nav>
+    <p class="antetitulo">Antes de salir</p>
+    <h1>Guía de seguridad en montaña</h1>
+    <p class="cabecera-pagina__texto">
+      Tres reglas básicas, una lista de comprobación y pautas de actuación para disfrutar de la
+      ruta y volver a casa. Esta guía es educativa y no sustituye la formación de un guía.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor guia">
+    <aside class="guia__indice" aria-label="Índice de la guía">
+      <h2>Contenido</h2>
+      <ol>
+        <li><a href="#agua">Lleva suficiente agua</a></li>
+        <li><a href="#clima">Consulta el clima</a></li>
+        <li><a href="#aviso">Avisa de tu ruta</a></li>
+        <li><a href="#equipamiento">Equipamiento básico</a></li>
+        <li><a href="#checklist">Lista de comprobación</a></li>
+        <li><a href="#emergencia">En caso de emergencia</a></li>
+      </ol>
+      <a class="btn btn--secundario btn--bloque" routerLink="/contacto">Consultar al club</a>
+    </aside>
+
+    <div class="guia__contenido">
+      <section class="guia__bloque" aria-labelledby="agua">
+        <article class="consejo">
+          <div class="consejo__cabecera">
+            <span class="consejo__icono" aria-hidden="true">{{ consejos[0].icono }}</span>
+            <div>
+              <span class="consejo__numero" aria-hidden="true">{{ consejos[0].numero }}</span>
+              <h2 [id]="consejos[0].id">{{ consejos[0].titulo }}</h2>
+            </div>
+          </div>
+          <p class="consejo__resumen">{{ consejos[0].resumen }}</p>
+          <ul>
+            @for (detalle of consejos[0].detalles; track detalle) {
+              <li>{{ detalle }}</li>
+            }
+          </ul>
+        </article>
+      </section>
+
+      <section class="guia__bloque" aria-labelledby="clima">
+        <article class="consejo">
+          <div class="consejo__cabecera">
+            <span class="consejo__icono" aria-hidden="true">{{ consejos[1].icono }}</span>
+            <div>
+              <span class="consejo__numero" aria-hidden="true">{{ consejos[1].numero }}</span>
+              <h2 [id]="consejos[1].id">{{ consejos[1].titulo }}</h2>
+            </div>
+          </div>
+          <p class="consejo__resumen">{{ consejos[1].resumen }}</p>
+          <ul>
+            @for (detalle of consejos[1].detalles; track detalle) {
+              <li>{{ detalle }}</li>
+            }
+          </ul>
+        </article>
+      </section>
+
+      <section class="guia__bloque" aria-labelledby="aviso">
+        <article class="consejo">
+          <div class="consejo__cabecera">
+            <span class="consejo__icono" aria-hidden="true">{{ consejos[2].icono }}</span>
+            <div>
+              <span class="consejo__numero" aria-hidden="true">{{ consejos[2].numero }}</span>
+              <h2 [id]="consejos[2].id">{{ consejos[2].titulo }}</h2>
+            </div>
+          </div>
+          <p class="consejo__resumen">{{ consejos[2].resumen }}</p>
+          <ul>
+            @for (detalle of consejos[2].detalles; track detalle) {
+              <li>{{ detalle }}</li>
+            }
+          </ul>
+        </article>
+      </section>
+
+      <section class="guia__bloque" id="equipamiento" aria-labelledby="equipamiento-titulo">
+        <h2 id="equipamiento-titulo">Equipamiento básico</h2>
+        <div class="tabla-envoltorio">
+          <table>
+            <caption class="visualmente-oculto">Equipamiento recomendado según la duración de la ruta</caption>
+            <thead>
+              <tr>
+                <th scope="col">Elemento</th>
+                <th scope="col">Ruta corta</th>
+                <th scope="col">Jornada completa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Agua (mínimo)</td><td>1 litro</td><td>2–3 litros</td></tr>
+              <tr><td>Calzado de montaña</td><td>Sí</td><td>Sí, con buen agarre</td></tr>
+              <tr><td>Cortavientos</td><td>Recomendado</td><td>Obligatorio</td></tr>
+              <tr><td>Frontal</td><td>No</td><td>Sí</td></tr>
+              <tr><td>Botiquín</td><td>Básico</td><td>Completo</td></tr>
+              <tr><td>Mapa y brújula / GPS</td><td>Recomendado</td><td>Obligatorio</td></tr>
+              <tr><td>Manta de emergencia</td><td>No</td><td>Sí</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guia__bloque" id="checklist" aria-labelledby="checklist-titulo">
+        <h2 id="checklist-titulo">Lista de comprobación antes de salir</h2>
+        <ul class="checklist">
+          <li>He revisado la previsión meteorológica.</li>
+          <li>He compartido mi ruta y hora de regreso con alguien.</li>
+          <li>Llevo agua suficiente y comida de marcha.</li>
+          <li>Mi calzado y ropa son adecuados para la ruta.</li>
+          <li>Llevo el teléfono cargado y una batería externa.</li>
+          <li>He descargado el mapa o llevo cartografía en papel.</li>
+          <li>Conozco la hora de puesta de sol y el horario del refugio.</li>
+        </ul>
+      </section>
+
+      <section class="guia__bloque" id="emergencia" aria-labelledby="emergencia-titulo">
+        <h2 id="emergencia-titulo">En caso de emergencia</h2>
+        <div class="alerta alerta--error">
+          <span aria-hidden="true">🚨</span>
+          <p>
+            Si hay riesgo para la vida, llama al <strong>112</strong> (número de emergencias
+            europeo). Mantén la calma, indica tu ubicación y no cuelgues hasta que te lo pidan.
+          </p>
+        </div>
+        <ol class="pasos">
+          <li>Protege al grupo: busca un lugar seguro y resguárdate del frío.</li>
+          <li>Haz un recuento y comprueba si alguien necesita primeros auxilios.</li>
+          <li>Comparte la ubicación exacta y el número de personas con emergencias.</li>
+          <li>No dejes sola a la persona accidentada salvo que sea imprescindible.</li>
+          <li>Si no hay cobertura, envía a dos personas a buscar ayuda y espera juntos.</li>
+        </ol>
+        <p class="guia__nota">
+          Los teléfonos de emergencia son datos reales; el resto de la información de esta
+          aplicación es ficticia y tiene fines académicos.
+        </p>
+      </section>
+    </div>
+  </div>
+</section>

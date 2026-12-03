@@ -1,0 +1,77 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Senderos</span>
+    </nav>
+    <p class="antetitulo">Catálogo del club</p>
+    <h1>Encuentra tu próximo sendero</h1>
+    <p class="cabecera-pagina__texto">
+      Ocho rutas ficticias con datos completos de distancia, desnivel y dificultad. Filtra,
+      ordena y comparte el enlace exacto de tu selección.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor">
+    <div class="catalogo__herramientas">
+      <app-buscador
+        [valor]="texto()"
+        [etiqueta]="'Buscar senderos por nombre o región'"
+        (valorChange)="cambiarTexto($event)"
+      />
+      <app-filtros
+        [dificultad]="dificultad()"
+        [region]="region()"
+        [orden]="orden()"
+        [regiones]="regiones()"
+        (dificultadChange)="cambiarDificultad($event)"
+        (regionChange)="cambiarRegion($event)"
+        (ordenChange)="cambiarOrden($event)"
+        (limpiar)="limpiarFiltros()"
+      />
+    </div>
+
+    <div class="catalogo__resumen" aria-live="polite">
+      <p>
+        <strong>{{ filtrados().length }}</strong> de {{ catalogo.total() }} senderos
+        @if (hayFiltros()) {
+          <span class="chip chip--contorno">filtros activos</span>
+        }
+      </p>
+      @if (hayFiltros()) {
+        <button type="button" class="btn btn--fantasma btn--pequeno" (click)="limpiarFiltros()">
+          Quitar filtros
+        </button>
+      }
+    </div>
+
+    @if (cargando()) {
+      <app-indicador-carga mensaje="Cargando el catálogo de senderos…" />
+    } @else if (error()) {
+      <app-mensaje-error [mensaje]="error()!" [mostrarReintento]="false" />
+    } @else if (filtrados().length === 0) {
+      <app-estado-vacio
+        titulo="Ningún sendero coincide con los filtros"
+        texto="Prueba con otra dificultad, cambia de región o borra la búsqueda para ver todas las rutas."
+        icono="🔎"
+      >
+        <button type="button" class="btn btn--secundario" (click)="limpiarFiltros()">
+          Ver todos los senderos
+        </button>
+      </app-estado-vacio>
+    } @else {
+      <div class="rejilla">
+        @for (sendero of filtrados(); track sendero.id) {
+          <app-tarjeta-sendero
+            [sendero]="sendero"
+            [favorito]="esFavorito(sendero.id)"
+            (alternarFavorito)="alternarFavorito($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</section>

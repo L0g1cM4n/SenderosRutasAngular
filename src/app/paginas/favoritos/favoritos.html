@@ -1,0 +1,55 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Favoritos</span>
+    </nav>
+    <p class="antetitulo">Tu selección</p>
+    <h1>Senderos favoritos</h1>
+    <p class="cabecera-pagina__texto">
+      Tus rutas guardadas se conservan en este navegador. Puedes quitar cualquiera de ellas
+      con el corazón de la tarjeta.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor">
+    <div class="favoritos__resumen">
+      <p>
+        <strong>{{ senderos().length }}</strong>
+        {{ senderos().length === 1 ? 'sendero guardado' : 'senderos guardados' }}
+      </p>
+      @if (favoritos.total() > 0) {
+        <button type="button" class="btn btn--fantasma btn--pequeno" (click)="favoritos.limpiar()">
+          Vaciar favoritos
+        </button>
+      }
+    </div>
+
+    @if (cargando()) {
+      <app-indicador-carga mensaje="Cargando tus favoritos…" />
+    } @else if (error()) {
+      <app-mensaje-error [mensaje]="error()!" [mostrarReintento]="false" />
+    } @else if (senderos().length === 0) {
+      <app-estado-vacio
+        titulo="Todavía no has guardado ningún sendero"
+        texto="Explora el catálogo y pulsa el corazón de las rutas que quieras tener a mano."
+        icono="♡"
+      >
+        <a class="btn btn--primario" routerLink="/senderos">Explorar senderos</a>
+      </app-estado-vacio>
+    } @else {
+      <div class="rejilla">
+        @for (sendero of senderos(); track sendero.id) {
+          <app-tarjeta-sendero
+            [sendero]="sendero"
+            [favorito]="true"
+            (alternarFavorito)="alternarFavorito($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,184 @@
+.planear {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+.formulario-plan,
+.confirmacion {
+  padding: clamp(1.3rem, 3vw, 2rem);
+}
+
+.formulario-plan h2,
+.confirmacion h2 {
+  margin-bottom: 0.4rem;
+}
+
+.formulario-plan__intro {
+  color: var(--texto-suave);
+  margin-bottom: 1.4rem;
+}
+
+.formulario-plan__rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+
+.planear__lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: calc(var(--nav-alto) + 1rem);
+}
+
+.resumen-plan,
+.equipaje,
+.consejos {
+  padding: 1.3rem;
+}
+
+.resumen-plan h3,
+.equipaje h3,
+.consejos h3 {
+  margin-bottom: 0.2rem;
+}
+
+.resumen-plan__region {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--naranja-oscuro);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.resumen-plan dl {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.resumen-plan dl div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--borde);
+  padding-bottom: 0.35rem;
+  font-size: 0.86rem;
+}
+
+.resumen-plan dt {
+  color: var(--texto-suave);
+}
+
+.resumen-plan dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.equipaje__progreso {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.7rem;
+}
+
+.equipaje ul,
+.consejos ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.equipaje__objeto {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  text-align: left;
+  font-size: 0.86rem;
+  transition: background var(--transicion);
+}
+
+.equipaje__objeto--listo {
+  background: var(--verde-claro);
+  border-color: var(--verde);
+}
+
+.equipaje__check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--verde);
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.equipaje__objeto--listo .equipaje__check {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.consejos ul {
+  list-style: disc;
+  padding-left: 1.1rem;
+  font-size: 0.84rem;
+  color: var(--texto-suave);
+}
+
+.confirmacion__icono {
+  font-size: 2.2rem;
+}
+
+.confirmacion dl {
+  margin: 1rem 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.confirmacion dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px dashed var(--borde);
+  padding-bottom: 0.45rem;
+}
+
+.confirmacion dt {
+  color: var(--texto-suave);
+}
+
+.confirmacion dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .planear {
+    grid-template-columns: 1fr;
+  }
+
+  .planear__lateral {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .formulario-plan__rejilla {
+    grid-template-columns: 1fr;
+  }
+}

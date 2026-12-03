@@ -1,0 +1,213 @@
+<section class="hero" aria-labelledby="hero-titulo">
+  <app-imagen-con-fallback
+    class="hero__fondo"
+    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1900&q=80"
+    alt="Cumbres de montaña con nieve al amanecer"
+    fallback="imagenes/fallback-hero.svg"
+    [prioridad]="true"
+  />
+  <div class="hero__velo" aria-hidden="true"></div>
+
+  <div class="contenedor hero__contenido">
+    <p class="antetitulo hero__antetitulo">Club de Montaña Cumbre · Desde 1998</p>
+    <h1 id="hero-titulo">La montaña se disfruta mejor cuando se camina con cabeza.</h1>
+    <p class="hero__texto">
+      Explora rutas señalizadas, descubre refugios de montaña y planifica tu próxima salida
+      con información clara, segura y verificada por nuestro equipo de guías.
+    </p>
+    <div class="fila hero__acciones">
+      <a class="btn btn--primario" routerLink="/senderos">Explorar senderos</a>
+      <a class="btn btn--claro" routerLink="/guia">Guía de seguridad</a>
+    </div>
+
+    <ul class="hero__datos" aria-label="Datos del club">
+      <li><strong>8</strong><span>rutas señalizadas</span></li>
+      <li><strong>6</strong><span>refugios del club</span></li>
+      <li><strong>1.240</strong><span>socios activos</span></li>
+      <li><strong>28</strong><span>años de historia</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="seccion seccion--beige" aria-labelledby="destacados-titulo">
+  <div class="contenedor">
+    <div class="encabezado-seccion">
+      <div>
+        <p class="antetitulo">Selección del club</p>
+        <h2 id="destacados-titulo">Senderos destacados</h2>
+        <p>Tres rutas elegidas por nuestros guías por su paisaje, su interés técnico y su estado de conservación.</p>
+      </div>
+      <a class="btn btn--secundario" routerLink="/senderos">Ver los 8 senderos</a>
+    </div>
+
+    @if (cargando()) {
+      <app-indicador-carga mensaje="Cargando senderos destacados…" />
+    } @else if (error()) {
+      <app-mensaje-error [mensaje]="error()!" [mostrarReintento]="false" />
+    } @else if (destacados().length === 0) {
+      <app-estado-vacio
+        titulo="Todavía no hay senderos publicados"
+        texto="El equipo del club está preparando nuevas rutas. Vuelve pronto."
+        icono="🥾"
+      />
+    } @else {
+      <div class="rejilla">
+        @for (sendero of destacados(); track sendero.id) {
+          <app-tarjeta-sendero
+            [sendero]="sendero"
+            [favorito]="favoritos.esFavorito(sendero.id)"
+            (alternarFavorito)="alternarFavorito($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="seccion seccion--blanca" aria-labelledby="mochila-titulo">
+  <div class="contenedor mochila">
+    <div class="mochila__intro">
+      <p class="antetitulo">Reto del nivel 4 · signals</p>
+      <h2 id="mochila-titulo">Prepara la mochila</h2>
+      <p>
+        Marca lo que ya llevas y el club calculará al instante cuántos objetos te faltan.
+        Un pequeño gesto que evita olvidos importantes en la montaña.
+      </p>
+      <p class="mochila__contador" aria-live="polite">
+        Te faltan <strong>{{ mochila.faltan() }}</strong> objetos.
+      </p>
+      <div class="fila">
+        <button type="button" class="btn btn--secundario" (click)="agregarObjeto('Agua')">
+          + Añadir Agua
+        </button>
+        <button type="button" class="btn btn--secundario" (click)="agregarObjeto('Linterna')">
+          + Añadir Linterna
+        </button>
+      </div>
+    </div>
+
+    <div class="mochila__panel">
+      @if (mochila.total() === 0) {
+        <p class="mochila__vacia">Tu mochila está vacía. Añade agua y linterna para empezar.</p>
+      } @else {
+        <ul class="mochila__lista">
+          @for (objeto of mochila.objetos(); track objeto.nombre) {
+            <li>
+              <button
+                type="button"
+                class="mochila__objeto"
+                [class.mochila__objeto--listo]="objeto.listo"
+                [attr.aria-pressed]="objeto.listo"
+                (click)="mochila.marcar(objeto.nombre)"
+              >
+                <span class="mochila__check" aria-hidden="true">{{ objeto.listo ? '✓' : '' }}</span>
+                <span>{{ objeto.nombre }}</span>
+                <span class="mochila__estado">{{ objeto.listo ? 'Listo' : 'Pendiente' }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+        <button type="button" class="btn btn--fantasma btn--pequeno" (click)="mochila.reiniciar()">
+          Vaciar mochila
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--beige" aria-labelledby="refugios-titulo">
+  <div class="contenedor">
+    <div class="encabezado-seccion">
+      <div>
+        <p class="antetitulo">Dormir en la montaña</p>
+        <h2 id="refugios-titulo">Refugios recomendados</h2>
+        <p>Alojamientos del club con agua, cocina y plazas limitadas. Consulta servicios antes de reservar.</p>
+      </div>
+      <a class="btn btn--secundario" routerLink="/refugios">Todos los refugios</a>
+    </div>
+
+    @if (refugios.cargando()) {
+      <app-indicador-carga mensaje="Consultando disponibilidad de refugios…" />
+    } @else if (refugios.error()) {
+      <app-mensaje-error [mensaje]="refugios.error()!" (reintentar)="recargarRefugios()" />
+    } @else if (refugios.vacio()) {
+      <app-estado-vacio
+        titulo="No hay refugios disponibles"
+        texto="En este momento no podemos mostrar alojamientos. Inténtalo más tarde."
+        icono="🏚️"
+      />
+    } @else {
+      <div class="rejilla rejilla--3">
+        @for (refugio of refugiosDestacados(); track refugio.id) {
+          <app-tarjeta-refugio [refugio]="refugio" />
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="seccion seguridad" aria-labelledby="seguridad-titulo">
+  <div class="contenedor">
+    <div class="encabezado-seccion">
+      <div>
+        <p class="antetitulo">Antes de salir</p>
+        <h2 id="seguridad-titulo">Tres reglas que nunca fallan</h2>
+      </div>
+      <a class="btn btn--claro" routerLink="/guia">Leer la guía completa</a>
+    </div>
+
+    <div class="seguridad__rejilla">
+      <article class="seguridad__item">
+        <span class="seguridad__numero" aria-hidden="true">01</span>
+        <h3>Lleva suficiente agua</h3>
+        <p>Calcula al menos medio litro por hora de marcha y añade reserva para imprevistos.</p>
+      </article>
+      <article class="seguridad__item">
+        <span class="seguridad__numero" aria-hidden="true">02</span>
+        <h3>Consulta el clima</h3>
+        <p>Revisa la previsión la noche anterior y por la mañana. La montaña cambia rápido.</p>
+      </article>
+      <article class="seguridad__item">
+        <span class="seguridad__numero" aria-hidden="true">03</span>
+        <h3>Avisa de tu ruta</h3>
+        <p>Comparte itinerario y hora de regreso con alguien de confianza antes de empezar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+@if (recientesSenderos().length > 0) {
+  <section class="seccion seccion--blanca" aria-labelledby="recientes-titulo">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div>
+          <p class="antetitulo">Tu historial</p>
+          <h2 id="recientes-titulo">Vistos recientemente</h2>
+        </div>
+        <button type="button" class="btn btn--fantasma btn--pequeno" (click)="recientes.limpiar()">
+          Borrar historial
+        </button>
+      </div>
+      <div class="rejilla">
+        @for (sendero of recientesSenderos(); track sendero.id) {
+          <app-tarjeta-sendero
+            [sendero]="sendero"
+            [favorito]="favoritos.esFavorito(sendero.id)"
+            (alternarFavorito)="alternarFavorito($event)"
+          />
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<section class="seccion cta">
+  <div class="contenedor cta__caja">
+    <div>
+      <p class="antetitulo">Únete al club</p>
+      <h2>¿Preparando tu próxima aventura?</h2>
+      <p>Cuéntanos qué ruta tienes en mente y te ayudamos a prepararla con seguridad.</p>
+    </div>
+    <a class="btn btn--primario" routerLink="/contacto">Hablar con el club</a>
+  </div>
+</section>

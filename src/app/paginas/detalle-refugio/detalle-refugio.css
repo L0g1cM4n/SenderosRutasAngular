@@ -1,0 +1,162 @@
+.refugio-hero {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  color: var(--blanco);
+  overflow: hidden;
+}
+
+.refugio-hero__fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.refugio-hero__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 61, 50, 0.12), rgba(23, 61, 50, 0.86));
+}
+
+.refugio-hero__contenido {
+  position: relative;
+  z-index: 1;
+  padding-block: 2rem;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.6rem;
+  color: rgba(221, 235, 221, 0.82);
+  flex-wrap: wrap;
+}
+
+.migas a {
+  color: rgba(221, 235, 221, 0.95);
+}
+
+.refugio-hero__region {
+  color: var(--naranja);
+}
+
+.refugio-hero h1 {
+  color: var(--blanco);
+  margin-bottom: 0.8rem;
+}
+
+.detalle-refugio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.detalle-refugio__principal h2 {
+  margin-top: 2rem;
+}
+
+.detalle-refugio__principal h2:first-child {
+  margin-top: 0;
+}
+
+.detalle-refugio__servicios {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0.8rem;
+}
+
+.servicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.1rem;
+  text-align: center;
+}
+
+.servicio:hover {
+  transform: none;
+}
+
+.servicio__icono {
+  font-size: 1.7rem;
+}
+
+.servicio--no {
+  opacity: 0.75;
+}
+
+.detalle-refugio__lateral {
+  position: sticky;
+  top: calc(var(--nav-alto) + 1rem);
+}
+
+.ficha-refugio {
+  padding: 1.4rem;
+}
+
+.ficha-refugio h3 {
+  margin-bottom: 0.8rem;
+}
+
+.ficha-refugio dl {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ficha-refugio dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px dashed var(--borde);
+  padding-bottom: 0.4rem;
+  font-size: 0.86rem;
+}
+
+.ficha-refugio dt {
+  color: var(--texto-suave);
+}
+
+.ficha-refugio dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ficha-refugio__sendero {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--texto-suave);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.ficha-refugio__detalle {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  margin: 0.4rem 0 1rem;
+}
+
+.ficha-refugio .btn + .btn {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .detalle-refugio {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-refugio__lateral {
+    position: static;
+  }
+}

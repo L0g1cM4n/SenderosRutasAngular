@@ -1,0 +1,46 @@
+<article class="tarjeta tarjeta-refugio">
+  <div class="tarjeta-refugio__media">
+    <a
+      [routerLink]="['/refugios', refugio().id]"
+      [attr.aria-label]="'Ver detalle del refugio ' + refugio().nombre"
+    >
+      <app-imagen-con-fallback
+        [src]="refugio().imagen"
+        [alt]="'Refugio de montaña ' + refugio().nombre"
+        fallback="imagenes/fallback-refugio.svg"
+      />
+    </a>
+    <span class="chip tarjeta-refugio__capacidad">👥 {{ refugio().capacidad }} plazas</span>
+  </div>
+
+  <div class="tarjeta-refugio__cuerpo">
+    <h3>
+      <a [routerLink]="['/refugios', refugio().id]">{{ refugio().nombre }}</a>
+    </h3>
+    <p class="tarjeta-refugio__sendero">
+      @if (senderoNombre()) {
+        Sendero asociado: <strong>{{ senderoNombre() }}</strong>
+      } @else {
+        Refugio de montaña
+      }
+    </p>
+    <p class="tarjeta-refugio__descripcion">{{ refugio().descripcion }}</p>
+
+    <ul class="tarjeta-refugio__servicios" aria-label="Servicios del refugio">
+      @for (servicio of refugio().servicios; track servicio) {
+        <li class="chip chip--contorno">
+          <span aria-hidden="true">{{ icono(servicio) }}</span>
+          {{ etiqueta(servicio) }}
+        </li>
+      }
+      <li class="chip" [class.chip--contorno]="!refugio().tieneAgua">
+        <span aria-hidden="true">{{ refugio().tieneAgua ? '💧' : '🚱' }}</span>
+        {{ refugio().tieneAgua ? 'Agua potable' : 'Sin agua' }}
+      </li>
+    </ul>
+
+    <a class="btn btn--secundario btn--pequeno" [routerLink]="['/refugios', refugio().id]">
+      Ver refugio
+    </a>
+  </div>
+</article>

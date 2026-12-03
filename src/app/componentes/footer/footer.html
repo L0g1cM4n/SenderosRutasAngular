@@ -1,0 +1,40 @@
+<footer class="pie">
+  <div class="contenedor pie__rejilla">
+    <div class="pie__marca">
+      <p class="pie__logo" aria-hidden="true">▲</p>
+      <p class="pie__nombre">{{ club() }}</p>
+      <p class="pie__lema">{{ lema() }}</p>
+      <p class="pie__aviso">{{ aviso() }}</p>
+    </div>
+
+    <nav class="pie__columna" aria-label="Explorar">
+      <h3>Explorar</h3>
+      <a routerLink="/senderos">Catálogo de senderos</a>
+      <a routerLink="/refugios">Refugios</a>
+      <a routerLink="/favoritos">Mis favoritos</a>
+      <a routerLink="/senderos/canon-viento">Ruta destacada</a>
+    </nav>
+
+    <nav class="pie__columna" aria-label="Club">
+      <h3>El club</h3>
+      <a routerLink="/guia">Guía de seguridad</a>
+      <a routerLink="/contacto">Contacto</a>
+      <a routerLink="/login">Acceso de socios</a>
+      @if (config.beta()) {
+        <a routerLink="/mapa-3d">Mapa 3D (beta)</a>
+      }
+    </nav>
+
+    <div class="pie__columna">
+      <h3>Contacto</h3>
+      <p>{{ correo() }}</p>
+      <p>Refugio base ficticio<br />Valle de las Nieblas</p>
+      <p class="pie__nota">Proyecto académico. Sin datos personales reales.</p>
+    </div>
+  </div>
+
+  <div class="contenedor pie__base">
+    <p>{{ club() }} · {{ anio() }}</p>
+    <p>Hecho con Angular 22 · Senderos 2.0</p>
+  </div>
+</footer>

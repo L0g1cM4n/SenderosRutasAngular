@@ -1,0 +1,50 @@
+.cabecera-pagina {
+  background: linear-gradient(160deg, var(--bosque), var(--verde));
+  color: var(--blanco);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.cabecera-pagina h1 {
+  color: var(--blanco);
+  margin-bottom: 0.5rem;
+}
+
+.cabecera-pagina__texto {
+  max-width: 60ch;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+  color: rgba(221, 235, 221, 0.8);
+}
+
+.migas a {
+  color: rgba(221, 235, 221, 0.95);
+}
+
+.favoritos__resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.favoritos__resumen p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.favoritos__resumen strong {
+  font-family: var(--fuente-titulo);
+  font-size: 1.6rem;
+  color: var(--bosque);
+  margin-right: 0.3rem;
+}

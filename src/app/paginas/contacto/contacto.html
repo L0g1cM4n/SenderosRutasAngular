@@ -1,0 +1,123 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Contacto</span>
+    </nav>
+    <p class="antetitulo">Hablemos</p>
+    <h1>Contacta con el club</h1>
+    <p class="cabecera-pagina__texto">
+      ¿Tienes dudas sobre una ruta, un refugio o quieres organizar una salida? Escríbenos y te
+      responderemos lo antes posible.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor contacto">
+    <div class="contacto__formulario tarjeta">
+      <h2>Envíanos un mensaje</h2>
+      <p class="contacto__intro">
+        Todos los campos son obligatorios. El mensaje debe tener entre 20 y 500 caracteres.
+      </p>
+
+      @if (enviado()) {
+        <div class="alerta alerta--exito" role="status">
+          <span aria-hidden="true">✓</span>
+          <div>
+            <strong>Mensaje enviado</strong>
+            <p>
+              Gracias por escribirnos. Este formulario es demostrativo, así que no se ha enviado
+              ningún correo real.
+            </p>
+          </div>
+        </div>
+      }
+
+      <form [formRoot]="formulario" novalidate>
+        <div class="campo">
+          <label for="contacto-nombre">Nombre</label>
+          <input
+            id="contacto-nombre"
+            class="control"
+            type="text"
+            autocomplete="name"
+            placeholder="Tu nombre"
+            [formField]="formulario.nombre"
+            [attr.aria-invalid]="errorDe('nombre') ? 'true' : null"
+            [attr.aria-describedby]="errorDe('nombre') ? 'error-contacto-nombre' : null"
+          />
+          @if (errorDe('nombre'); as error) {
+            <p class="error-campo" id="error-contacto-nombre">{{ error }}</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="contacto-correo">Correo electrónico</label>
+          <input
+            id="contacto-correo"
+            class="control"
+            type="email"
+            autocomplete="email"
+            placeholder="nombre@ejemplo.com"
+            [formField]="formulario.correo"
+            [attr.aria-invalid]="errorDe('correo') ? 'true' : null"
+            [attr.aria-describedby]="errorDe('correo') ? 'error-contacto-correo' : null"
+          />
+          @if (errorDe('correo'); as error) {
+            <p class="error-campo" id="error-contacto-correo">{{ error }}</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="contacto-mensaje">Mensaje</label>
+          <textarea
+            id="contacto-mensaje"
+            class="control"
+            rows="6"
+            placeholder="Cuéntanos qué necesitas…"
+            [formField]="formulario.mensaje"
+            [attr.aria-invalid]="errorDe('mensaje') ? 'true' : null"
+            [attr.aria-describedby]="errorDe('mensaje') ? 'error-contacto-mensaje' : null"
+          ></textarea>
+          @if (errorDe('mensaje'); as error) {
+            <p class="error-campo" id="error-contacto-mensaje">{{ error }}</p>
+          }
+          <p class="contador">{{ modelo().mensaje.length }} / 500 caracteres</p>
+        </div>
+
+        <button type="submit" class="btn btn--primario" [disabled]="formulario().submitting()">
+          {{ formulario().submitting() ? 'Enviando…' : 'Enviar mensaje' }}
+        </button>
+      </form>
+    </div>
+
+    <aside class="contacto__lateral">
+      <div class="tarjeta contacto__info">
+        <h3>Datos de contacto</h3>
+        <p><strong>Correo</strong><br />{{ club.correo }}</p>
+        <p><strong>Teléfono</strong><br />{{ club.telefono }}</p>
+        <p><strong>Oficina</strong><br />{{ club.direccion }}</p>
+        <p class="contacto__nota">
+          Datos ficticios de demostración. No se recogen ni almacenan datos personales reales.
+        </p>
+      </div>
+
+      <div class="tarjeta contacto__horario">
+        <h3>Horario de atención</h3>
+        <ul>
+          <li><span>Lunes a viernes</span><strong>9:00 – 18:00</strong></li>
+          <li><span>Sábados</span><strong>9:00 – 13:00</strong></li>
+          <li><span>Domingos</span><strong>Cerrado</strong></li>
+        </ul>
+      </div>
+
+      <div class="tarjeta contacto__seguridad">
+        <h3>¿Vas a salir a la montaña?</h3>
+        <p>Antes de escribirnos, revisa nuestra guía de seguridad.</p>
+        <a class="btn btn--secundario btn--bloque" routerLink="/guia">Abrir la guía</a>
+      </div>
+    </aside>
+  </div>
+</section>

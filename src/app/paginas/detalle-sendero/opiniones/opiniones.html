@@ -1,0 +1,125 @@
+@if (sendero(); as ruta) {
+  <section class="seccion seccion--beige">
+    <div class="contenedor opiniones">
+      <div class="opiniones__lista">
+        <div class="encabezado-seccion">
+          <div>
+            <p class="antetitulo">Experiencias</p>
+            <h2>Opiniones de {{ ruta.nombre }}</h2>
+            <p>Comentarios de ejemplo enviados por la comunidad del club.</p>
+          </div>
+          @if (!servicio.cargando() && !servicio.error()) {
+            <div class="opiniones__media" aria-label="Puntuación media">
+              <strong>{{ media() }}</strong>
+              <span aria-hidden="true">{{ estrellas(mediaRedondeada()) }}</span>
+              <small>{{ opiniones().length }} opiniones</small>
+            </div>
+          }
+        </div>
+
+        @if (servicio.cargando()) {
+          <app-indicador-carga mensaje="Cargando opiniones…" />
+        } @else if (servicio.error()) {
+          <app-mensaje-error [mensaje]="servicio.error()!" (reintentar)="reintentar()" />
+        } @else if (opiniones().length === 0) {
+          <app-estado-vacio
+            titulo="Todavía no hay opiniones"
+            texto="Sé la primera persona en compartir cómo fue la ruta."
+            icono="💬"
+          />
+        } @else {
+          <ul class="opiniones__items">
+            @for (opinion of opiniones(); track opinion.id) {
+              <li class="tarjeta opinion">
+                <div class="opinion__cabecera">
+                  <div>
+                    <strong>{{ opinion.autor }}</strong>
+                    <span class="opinion__fecha">{{ formatearFecha(opinion.fecha) }}</span>
+                  </div>
+                  <span class="opinion__estrellas" [attr.aria-label]="opinion.puntuacion + ' de 5 estrellas'">
+                    {{ estrellas(opinion.puntuacion) }}
+                  </span>
+                </div>
+                <p>{{ opinion.comentario }}</p>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <aside class="opiniones__formulario">
+        <div class="tarjeta formulario-opinion">
+          <h3>Deja tu opinión</h3>
+          <p class="formulario-opinion__nota">
+            Formulario demostrativo. Tu opinión se guarda solo en esta sesión del navegador.
+          </p>
+
+          @if (enviado()) {
+            <div class="alerta alerta--exito" role="status">
+              <span aria-hidden="true">✓</span>
+              <p>¡Gracias! Tu opinión se ha añadido a la lista.</p>
+            </div>
+          }
+
+          <form [formRoot]="formulario" novalidate>
+            <div class="campo">
+              <label for="opinion-autor">Nombre</label>
+              <input
+                id="opinion-autor"
+                class="control"
+                type="text"
+                autocomplete="name"
+                [formField]="formulario.autor"
+                [attr.aria-invalid]="errorDe('autor') ? 'true' : null"
+                [attr.aria-describedby]="errorDe('autor') ? 'error-opinion-autor' : null"
+              />
+              @if (errorDe('autor'); as error) {
+                <p class="error-campo" id="error-opinion-autor">{{ error }}</p>
+              }
+            </div>
+
+            <div class="campo">
+              <label for="opinion-puntuacion">Puntuación (1 a 5)</label>
+              <input
+                id="opinion-puntuacion"
+                class="control"
+                type="number"
+                step="1"
+                [formField]="formulario.puntuacion"
+                [attr.aria-invalid]="errorDe('puntuacion') ? 'true' : null"
+                [attr.aria-describedby]="errorDe('puntuacion') ? 'error-opinion-puntuacion' : null"
+              />
+              @if (errorDe('puntuacion'); as error) {
+                <p class="error-campo" id="error-opinion-puntuacion">{{ error }}</p>
+              }
+            </div>
+
+            <div class="campo">
+              <label for="opinion-comentario">Comentario</label>
+              <textarea
+                id="opinion-comentario"
+                class="control"
+                rows="4"
+                [formField]="formulario.comentario"
+                [attr.aria-invalid]="errorDe('comentario') ? 'true' : null"
+                [attr.aria-describedby]="errorDe('comentario') ? 'error-opinion-comentario' : null"
+              ></textarea>
+              @if (errorDe('comentario'); as error) {
+                <p class="error-campo" id="error-opinion-comentario">{{ error }}</p>
+              }
+              <p class="contador">{{ modelo().comentario.length }} / 300 caracteres</p>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn--primario btn--bloque"
+              [disabled]="formulario().submitting()"
+            >
+              {{ formulario().submitting() ? 'Enviando…' : 'Publicar opinión' }}
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+}

@@ -1,0 +1,40 @@
+.buscador {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.buscador__icono {
+  position: absolute;
+  left: 0.95rem;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.buscador__campo {
+  padding-left: 2.75rem;
+  padding-right: 2.75rem;
+  background: var(--blanco);
+}
+
+.buscador__campo::-webkit-search-cancel-button {
+  display: none;
+}
+
+.buscador__limpiar {
+  position: absolute;
+  right: 0.45rem;
+  border: 0;
+  background: transparent;
+  color: var(--texto-suave);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+.buscador__limpiar:hover {
+  background: var(--verde-claro);
+  color: var(--bosque);
+}

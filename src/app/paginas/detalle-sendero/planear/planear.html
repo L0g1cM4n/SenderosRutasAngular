@@ -1,0 +1,185 @@
+@if (sendero(); as ruta) {
+  <section class="seccion seccion--beige">
+    <div class="contenedor planear">
+      <div class="planear__principal">
+        @if (confirmado(); as plan) {
+          <div class="tarjeta confirmacion">
+            <span class="confirmacion__icono" aria-hidden="true">✅</span>
+            <h2>Salida planificada</h2>
+            <p>
+              Hemos guardado tu planificación para <strong>{{ ruta.nombre }}</strong>. Te
+              recomendamos confirmar la meteorología 24 horas antes.
+            </p>
+            <dl>
+              <div><dt>Fecha</dt><dd>{{ formatearFecha(plan.fecha) }}</dd></div>
+              <div><dt>Participantes</dt><dd>{{ plan.participantes }}</dd></div>
+              <div><dt>Contacto</dt><dd>{{ plan.nombre }} · {{ plan.correo }}</dd></div>
+              @if (plan.observaciones) {
+                <div><dt>Observaciones</dt><dd>{{ plan.observaciones }}</dd></div>
+              }
+            </dl>
+            <div class="fila">
+              <button type="button" class="btn btn--primario" (click)="nuevaSalida()">
+                Planificar otra salida
+              </button>
+              <a class="btn btn--secundario" [routerLink]="['/senderos', ruta.id, 'opiniones']">
+                Ver opiniones
+              </a>
+            </div>
+          </div>
+        } @else {
+          <div class="tarjeta formulario-plan">
+            <p class="antetitulo">Planificación</p>
+            <h2>Organiza tu salida a {{ ruta.nombre }}</h2>
+            <p class="formulario-plan__intro">
+              Completa los datos para guardar una planificación local. No se envía información a
+              ningún servidor: este formulario es demostrativo.
+            </p>
+
+            <form [formRoot]="formulario" novalidate>
+              <div class="formulario-plan__rejilla">
+                <div class="campo">
+                  <label for="plan-nombre">Nombre completo</label>
+                  <input
+                    id="plan-nombre"
+                    class="control"
+                    type="text"
+                    autocomplete="name"
+                    [formField]="formulario.nombre"
+                    [attr.aria-invalid]="errorDe('nombre') ? 'true' : null"
+                  />
+                  @if (errorDe('nombre'); as error) {
+                    <p class="error-campo">{{ error }}</p>
+                  }
+                </div>
+
+                <div class="campo">
+                  <label for="plan-correo">Correo electrónico</label>
+                  <input
+                    id="plan-correo"
+                    class="control"
+                    type="email"
+                    autocomplete="email"
+                    [formField]="formulario.correo"
+                    [attr.aria-invalid]="errorDe('correo') ? 'true' : null"
+                  />
+                  @if (errorDe('correo'); as error) {
+                    <p class="error-campo">{{ error }}</p>
+                  }
+                </div>
+
+                <div class="campo">
+                  <label for="plan-fecha">Fecha de la salida</label>
+                  <input
+                    id="plan-fecha"
+                    class="control"
+                    type="date"
+                    [attr.min]="hoy"
+                    [formField]="formulario.fecha"
+                    [attr.aria-invalid]="errorDe('fecha') ? 'true' : null"
+                  />
+                  @if (errorDe('fecha'); as error) {
+                    <p class="error-campo">{{ error }}</p>
+                  }
+                </div>
+
+                <div class="campo">
+                  <label for="plan-participantes">Número de participantes</label>
+                  <input
+                    id="plan-participantes"
+                    class="control"
+                    type="number"
+                    [formField]="formulario.participantes"
+                    [attr.aria-invalid]="errorDe('participantes') ? 'true' : null"
+                  />
+                  @if (errorDe('participantes'); as error) {
+                    <p class="error-campo">{{ error }}</p>
+                  }
+                </div>
+              </div>
+
+              <div class="campo">
+                <label for="plan-observaciones">Observaciones (opcional)</label>
+                <textarea
+                  id="plan-observaciones"
+                  class="control"
+                  rows="4"
+                  [formField]="formulario.observaciones"
+                  [attr.aria-invalid]="errorDe('observaciones') ? 'true' : null"
+                ></textarea>
+                @if (errorDe('observaciones'); as error) {
+                  <p class="error-campo">{{ error }}</p>
+                }
+                <p class="contador">{{ modelo().observaciones.length }} / 300 caracteres</p>
+              </div>
+
+              <div class="alerta alerta--info">
+                <span aria-hidden="true">🔒</span>
+                <p>
+                  Los datos se guardan únicamente en tu navegador. No compartas información
+                  personal real en un entorno de demostración.
+                </p>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn--primario"
+                [disabled]="formulario().submitting()"
+              >
+                {{ formulario().submitting() ? 'Guardando…' : 'Confirmar planificación' }}
+              </button>
+            </form>
+          </div>
+        }
+      </div>
+
+      <aside class="planear__lateral">
+        <div class="tarjeta resumen-plan">
+          <h3>{{ ruta.nombre }}</h3>
+          <p class="resumen-plan__region">{{ ruta.region }}</p>
+          <dl>
+            <div><dt>Distancia</dt><dd>{{ ruta.distanciaKm }} km</dd></div>
+            <div><dt>Duración</dt><dd>{{ ruta.duracionHoras }} h</dd></div>
+            <div><dt>Desnivel</dt><dd>+{{ ruta.desnivelM }} m</dd></div>
+            <div><dt>Dificultad</dt><dd>{{ ruta.dificultad }}</dd></div>
+          </dl>
+          <a class="btn btn--secundario btn--bloque" [routerLink]="['/senderos', ruta.id]">
+            Volver al resumen
+          </a>
+        </div>
+
+        <div class="tarjeta equipaje">
+          <h3>Lista de equipamiento</h3>
+          <p class="equipaje__progreso" aria-live="polite">
+            {{ marcados() }} de {{ equipamiento().length }} preparados
+          </p>
+          <ul>
+            @for (objeto of equipamiento(); track objeto) {
+              <li>
+                <button
+                  type="button"
+                  class="equipaje__objeto"
+                  [class.equipaje__objeto--listo]="equipo()[objeto]"
+                  [attr.aria-pressed]="equipo()[objeto]"
+                  (click)="marcarEquipo(objeto)"
+                >
+                  <span class="equipaje__check" aria-hidden="true">{{ equipo()[objeto] ? '✓' : '' }}</span>
+                  {{ objeto }}
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="tarjeta consejos">
+          <h3>Antes de salir</h3>
+          <ul>
+            @for (recomendacion of ruta.recomendaciones; track recomendacion) {
+              <li>{{ recomendacion }}</li>
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+}

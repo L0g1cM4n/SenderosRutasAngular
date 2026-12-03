@@ -1,0 +1,99 @@
+@if (refugio(); as alojamiento) {
+  <section class="refugio-hero">
+    <app-imagen-con-fallback
+      class="refugio-hero__fondo"
+      [src]="alojamiento.imagen"
+      [alt]="'Refugio de montaña ' + alojamiento.nombre"
+      fallback="imagenes/fallback-refugio.svg"
+      [prioridad]="true"
+    />
+    <div class="refugio-hero__velo" aria-hidden="true"></div>
+    <div class="contenedor refugio-hero__contenido">
+      <nav class="migas" aria-label="Migas de pan">
+        <a routerLink="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/refugios">Refugios</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ alojamiento.nombre }}</span>
+      </nav>
+      <p class="antetitulo refugio-hero__region">Refugio del club</p>
+      <h1>{{ alojamiento.nombre }}</h1>
+      <div class="fila">
+        <span class="chip">👥 {{ alojamiento.capacidad }} plazas</span>
+        <span class="chip" [class.chip--contorno]="!alojamiento.tieneAgua">
+          {{ alojamiento.tieneAgua ? '💧 Agua potable' : '🚱 Sin agua' }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--beige">
+    <div class="contenedor detalle-refugio">
+      <div class="detalle-refugio__principal">
+        <h2>Sobre este refugio</h2>
+        <p>{{ alojamiento.descripcion }}</p>
+
+        <h2>Servicios</h2>
+        <ul class="detalle-refugio__servicios">
+          @for (servicio of alojamiento.servicios; track servicio) {
+            <li class="tarjeta servicio">
+              <span class="servicio__icono" aria-hidden="true">{{ icono(servicio) }}</span>
+              <strong>{{ etiqueta(servicio) }}</strong>
+            </li>
+          }
+          <li class="tarjeta servicio" [class.servicio--no]="!alojamiento.tieneAgua">
+            <span class="servicio__icono" aria-hidden="true">{{ alojamiento.tieneAgua ? '💧' : '🚱' }}</span>
+            <strong>{{ alojamiento.tieneAgua ? 'Agua potable' : 'Sin agua potable' }}</strong>
+          </li>
+        </ul>
+
+        <h2>Ubicación</h2>
+        <div class="alerta alerta--info">
+          <span aria-hidden="true">📍</span>
+          <p>
+            <strong>{{ alojamiento.ubicacion }}</strong><br />
+            Ubicación ficticia y demostrativa. No corresponde a un refugio ni a una dirección
+            real.
+          </p>
+        </div>
+      </div>
+
+      <aside class="detalle-refugio__lateral">
+        <div class="tarjeta ficha-refugio">
+          <h3>Datos prácticos</h3>
+          <dl>
+            <div><dt>Capacidad</dt><dd>{{ alojamiento.capacidad }} personas</dd></div>
+            <div><dt>Agua</dt><dd>{{ alojamiento.tieneAgua ? 'Sí' : 'No' }}</dd></div>
+            <div><dt>Servicios</dt><dd>{{ alojamiento.servicios.length }}</dd></div>
+            <div><dt>Identificador</dt><dd>{{ alojamiento.id }}</dd></div>
+          </dl>
+
+          @if (sendero(); as ruta) {
+            <p class="ficha-refugio__sendero">Sendero asociado</p>
+            <a class="btn btn--primario btn--bloque" [routerLink]="['/senderos', ruta.id]">
+              {{ ruta.nombre }}
+            </a>
+            <p class="ficha-refugio__detalle">
+              {{ ruta.distanciaKm }} km · {{ ruta.duracionHoras }} h · dificultad
+              {{ ruta.dificultad }}
+            </p>
+          }
+
+          <a class="btn btn--secundario btn--bloque" routerLink="/refugios">Ver todos los refugios</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+} @else {
+  <section class="seccion">
+    <div class="contenedor">
+      <app-estado-vacio
+        titulo="Este refugio no existe"
+        [texto]="'No hemos encontrado el refugio con identificador «' + id() + '».'"
+        icono="🏚️"
+      >
+        <a class="btn btn--secundario" routerLink="/refugios">Volver a refugios</a>
+      </app-estado-vacio>
+    </div>
+  </section>
+}

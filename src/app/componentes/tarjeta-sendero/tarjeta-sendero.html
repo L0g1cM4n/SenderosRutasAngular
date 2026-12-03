@@ -1,0 +1,59 @@
+<article class="tarjeta tarjeta-sendero">
+  <div class="tarjeta-sendero__media">
+    <a
+      [routerLink]="['/senderos', sendero().id]"
+      [attr.aria-label]="'Ver detalle del sendero ' + sendero().nombre"
+      class="tarjeta-sendero__enlace-imagen"
+    >
+      <app-imagen-con-fallback
+        [src]="sendero().imagen"
+        [alt]="'Paisaje del sendero ' + sendero().nombre"
+      />
+    </a>
+    <span class="chip chip--dificultad-{{ sendero().dificultad }} tarjeta-sendero__dificultad">
+      {{ etiquetaDificultad(sendero().dificultad) }}
+    </span>
+    <button
+      type="button"
+      class="tarjeta-sendero__favorito"
+      [class.activo]="favorito()"
+      [attr.aria-pressed]="favorito()"
+      [attr.aria-label]="
+        (favorito() ? 'Quitar ' : 'Añadir ') + sendero().nombre + (favorito() ? ' de favoritos' : ' a favoritos')
+      "
+      (click)="alternar()"
+    >
+      {{ favorito() ? '♥' : '♡' }}
+    </button>
+  </div>
+
+  <div class="tarjeta-sendero__cuerpo">
+    <p class="tarjeta-sendero__region">{{ sendero().region }}</p>
+    <h3>
+      <a [routerLink]="['/senderos', sendero().id]">{{ sendero().nombre }}</a>
+    </h3>
+    <p class="tarjeta-sendero__descripcion">{{ sendero().descripcion }}</p>
+
+    <ul class="tarjeta-sendero__datos" aria-label="Datos del sendero">
+      <li><span aria-hidden="true">📏</span> {{ sendero().distanciaKm }} km</li>
+      <li><span aria-hidden="true">⏱️</span> {{ sendero().duracionHoras }} h</li>
+      <li><span aria-hidden="true">⛰️</span> +{{ sendero().desnivelM }} m</li>
+    </ul>
+
+    <div class="tarjeta-sendero__acciones">
+      <a
+        class="btn btn--secundario btn--pequeno"
+        [routerLink]="['/senderos', sendero().id]"
+      >
+        Ver ruta
+      </a>
+      <a
+        class="tarjeta-sendero__detalle"
+        [routerLink]="['/senderos', sendero().id, 'fotos']"
+        aria-label="Ver fotografías del sendero"
+      >
+        Fotos
+      </a>
+    </div>
+  </div>
+</article>

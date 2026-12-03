@@ -1,0 +1,121 @@
+@if (sendero(); as ruta) {
+  <section class="seccion seccion--beige">
+    <div class="contenedor resumen">
+      <div class="resumen__principal">
+        <h2>Sobre esta ruta</h2>
+        <p class="resumen__descripcion">{{ ruta.descripcion }}</p>
+
+        <h2>Recomendaciones del club</h2>
+        <ul class="lista-check">
+          @for (recomendacion of ruta.recomendaciones; track recomendacion) {
+            <li>{{ recomendacion }}</li>
+          }
+        </ul>
+
+        <h2>Equipamiento necesario</h2>
+        <ul class="resumen__equipamiento" aria-label="Equipamiento recomendado">
+          @for (objeto of ruta.equipamiento; track objeto) {
+            <li class="chip chip--contorno">{{ objeto }}</li>
+          }
+        </ul>
+
+        <div class="resumen__enlaces">
+          <a class="btn btn--secundario" [routerLink]="['/senderos', ruta.id, 'fotos']">
+            Ver fotografías
+          </a>
+          <a class="btn btn--secundario" [routerLink]="['/senderos', ruta.id, 'mapa']">
+            Abrir mapa
+          </a>
+          <a class="btn btn--secundario" [routerLink]="['/senderos', ruta.id, 'opiniones']">
+            Leer opiniones
+          </a>
+        </div>
+
+        <div class="alerta alerta--info">
+          <span aria-hidden="true">ℹ️</span>
+          <p>
+            Los datos de esta ruta, su punto de inicio y sus coordenadas son ficticios y se
+            utilizan con fines demostrativos. No sustituyen a una guía de montaña real.
+          </p>
+        </div>
+      </div>
+
+      <aside class="resumen__lateral" aria-label="Ficha y servicios">
+        <div class="tarjeta ficha">
+          <h3>Ficha técnica</h3>
+          <dl>
+            <div>
+              <dt>Región</dt>
+              <dd>{{ ruta.region }}</dd>
+            </div>
+            <div>
+              <dt>Distancia</dt>
+              <dd>{{ ruta.distanciaKm }} km</dd>
+            </div>
+            <div>
+              <dt>Duración estimada</dt>
+              <dd>{{ ruta.duracionHoras }} horas</dd>
+            </div>
+            <div>
+              <dt>Desnivel positivo</dt>
+              <dd>+{{ ruta.desnivelM }} m</dd>
+            </div>
+            <div>
+              <dt>Dificultad</dt>
+              <dd>
+                <span class="chip chip--dificultad-{{ ruta.dificultad }}">
+                  {{ ruta.dificultad }}
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>Punto de inicio</dt>
+              <dd>{{ ruta.puntoInicio }}</dd>
+            </div>
+          </dl>
+
+          <a class="btn btn--primario btn--bloque" [routerLink]="['/senderos', ruta.id, 'planear']">
+            Planificar esta salida
+          </a>
+          <button
+            type="button"
+            class="btn btn--secundario btn--bloque"
+            [attr.aria-pressed]="favoritos.esFavorito(ruta.id)"
+            (click)="alternarFavorito()"
+          >
+            {{ favoritos.esFavorito(ruta.id) ? '♥ Quitar de favoritos' : '♡ Añadir a favoritos' }}
+          </button>
+        </div>
+
+        <div class="tarjeta refugios-ruta">
+          <h3>Refugios en la ruta</h3>
+
+          @if (refugios.cargando()) {
+            <app-indicador-carga mensaje="Buscando refugios…" />
+          } @else if (refugios.error()) {
+            <app-mensaje-error
+              [mensaje]="refugios.error()!"
+              (reintentar)="recargarRefugios()"
+            />
+          } @else if (refugiosDeLaRuta().length === 0) {
+            <p class="refugios-ruta__vacio">
+              Esta ruta no tiene refugios asociados. Planifica el agua y el refugio de otra
+              etapa con antelación.
+            </p>
+          } @else {
+            <ul class="refugios-ruta__lista">
+              @for (refugio of refugiosDeLaRuta(); track refugio.id) {
+                <li>
+                  <a [routerLink]="['/refugios', refugio.id]">
+                    <strong>{{ refugio.nombre }}</strong>
+                    <span>{{ refugio.capacidad }} plazas · {{ refugio.tieneAgua ? 'agua potable' : 'sin agua' }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </aside>
+    </div>
+  </section>
+}

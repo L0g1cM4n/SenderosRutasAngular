@@ -1,0 +1,51 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Mapa 3D</span>
+    </nav>
+    <p class="antetitulo">Vista experimental</p>
+    <h1>Mapa 3D del club <span class="chip chip--naranja">beta</span></h1>
+    <p class="cabecera-pagina__texto">
+      Esta ruta solo está disponible cuando <code>ConfigService.beta()</code> devuelve
+      <code>true</code>. Si se desactiva, <code>canMatch</code> impide la coincidencia y la
+      navegación termina en la página 404.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor">
+    <div class="beta-panel">
+      <div class="beta-panel__escena" role="img" aria-label="Visualización isométrica demostrativa de un valle de montaña">
+        <div class="beta-panel__suelo" aria-hidden="true">
+          <span class="beta-panel__pico beta-panel__pico--1"></span>
+          <span class="beta-panel__pico beta-panel__pico--2"></span>
+          <span class="beta-panel__pico beta-panel__pico--3"></span>
+          <span class="beta-panel__ruta"></span>
+        </div>
+        <p class="beta-panel__etiqueta">Prototipo isométrico · datos ficticios</p>
+      </div>
+
+      <div class="beta-panel__texto">
+        <h2>Una vista previa, no un mapa navegable</h2>
+        <p>
+          La vista 3D es una demostración visual del relieve. No contiene coordenadas reales ni
+          permite navegar. En una salida real utiliza cartografía oficial y un GPS contrastado.
+        </p>
+        <ul class="lista-check">
+          <li>Relieve generado con CSS y SVG, sin librerías externas.</li>
+          <li>Ruta protegida con <code>CanMatchFn</code>.</li>
+          <li>Acceso reversible desde el panel de sesión.</li>
+        </ul>
+        <div class="fila">
+          <a class="btn btn--primario" routerLink="/senderos">Explorar senderos</a>
+          <button type="button" class="btn btn--peligro" (click)="desactivarBeta()">
+            Desactivar beta y salir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

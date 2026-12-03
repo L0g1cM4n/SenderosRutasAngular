@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Ilustración de montañas al atardecer">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#173D32"/>
+      <stop offset="0.55" stop-color="#2F6B50"/>
+      <stop offset="1" stop-color="#D88945"/>
+    </linearGradient>
+    <linearGradient id="monte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DDEBDD"/>
+      <stop offset="1" stop-color="#2F6B50"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#cielo)"/>
+  <circle cx="900" cy="220" r="80" fill="#F3EFE5" opacity="0.9"/>
+  <path d="M0 620 L220 360 L380 520 L560 300 L760 560 L900 420 L1200 640 L1200 800 L0 800 Z" fill="url(#monte)"/>
+  <path d="M0 700 L180 560 L360 660 L540 520 L760 700 L960 600 L1200 720 L1200 800 L0 800 Z" fill="#173D32" opacity="0.85"/>
+  <path d="M560 300 L610 360 L590 360 L640 410 L520 410 L545 365 L525 365 Z" fill="#F3EFE5" opacity="0.75"/>
+  <text x="60" y="740" font-family="Georgia, serif" font-size="34" fill="#F3EFE5" opacity="0.9">Club de Montaña Cumbre</text>
+</svg>

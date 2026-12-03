@@ -1,0 +1,68 @@
+[
+  {
+    "id": "refugio-canon",
+    "nombre": "Refugio del Cañón",
+    "capacidad": 24,
+    "senderoId": "canon-viento",
+    "tieneAgua": true,
+    "servicios": ["camas", "cocina", "baños"],
+    "descripcion": "Refugio guardado en la entrada del cañón, con literas, cocina compartida y una terraza orientada al río. Es el punto de descanso habitual antes de afrontar la travesía completa.",
+    "imagen": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+    "ubicacion": "Margen norte del Cañón del Viento (ubicación ficticia)"
+  },
+  {
+    "id": "refugio-halcones",
+    "nombre": "Refugio de la Cresta",
+    "capacidad": 16,
+    "senderoId": "cresta-halcones",
+    "tieneAgua": false,
+    "servicios": ["camas", "baños"],
+    "descripcion": "Pequeño refugio de montaña sin agua corriente, situado bajo el collado de las Águilas. Cuenta con literas, mantas y un botiquín de emergencia, pero no dispone de cocina.",
+    "imagen": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80",
+    "ubicacion": "Collado de las Águilas, cara sur (ubicación ficticia)"
+  },
+  {
+    "id": "refugio-espejos",
+    "nombre": "Refugio del Lago",
+    "capacidad": 32,
+    "senderoId": "lago-espejos",
+    "tieneAgua": true,
+    "servicios": ["camas", "cocina", "baños"],
+    "descripcion": "El refugio más grande del club, junto a la orilla del Lago de los Espejos. Ofrece cocina equipada, agua potable y una sala común con grandes ventanales al lago.",
+    "imagen": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80",
+    "ubicacion": "Orilla este del Lago de los Espejos (ubicación ficticia)"
+  },
+  {
+    "id": "refugio-tejos",
+    "nombre": "Cabaña de los Tejos",
+    "capacidad": 12,
+    "senderoId": "tejos-milenarios",
+    "tieneAgua": true,
+    "servicios": ["camas", "cocina"],
+    "descripcion": "Cabaña de madera rehabilitada junto al bosque de tejos. Tiene agua de manantial filtrada y una pequeña cocina, pero los baños son secos y están fuera del edificio.",
+    "imagen": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1200&q=80",
+    "ubicacion": "Claro del Tejo Milenario (ubicación ficticia)"
+  },
+  {
+    "id": "refugio-glaciares",
+    "nombre": "Refugio de los Glaciares",
+    "capacidad": 20,
+    "senderoId": "circo-glaciares",
+    "tieneAgua": true,
+    "servicios": ["camas", "cocina", "baños"],
+    "descripcion": "Refugio de altura preparado para recibir montañeros en rutas largas. Dispone de literas, cocina, agua y una estación de recarga solar para dispositivos.",
+    "imagen": "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80",
+    "ubicacion": "Base del Circo de los Glaciares (ubicación ficticia)"
+  },
+  {
+    "id": "refugio-susurros",
+    "nombre": "Casa del Bosque",
+    "capacidad": 18,
+    "senderoId": "bosque-susurros",
+    "tieneAgua": true,
+    "servicios": ["camas", "baños"],
+    "descripcion": "Antigua casa forestal convertida en alojamiento de grupo, rodeada de hayas. No tiene cocina, pero sí una zona de picnic cubierta y agua potable.",
+    "imagen": "https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=1200&q=80",
+    "ubicacion": "Entrada del Hayedo de los Susurros (ubicación ficticia)"
+  }
+]

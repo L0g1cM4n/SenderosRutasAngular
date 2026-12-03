@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Ilustración de un refugio de montaña">
+  <defs>
+    <linearGradient id="cielo2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26332D"/>
+      <stop offset="0.6" stop-color="#2F6B50"/>
+      <stop offset="1" stop-color="#DDEBDD"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#cielo2)"/>
+  <path d="M0 520 L260 300 L470 500 L700 260 L980 520 L1200 420 L1200 800 L0 800 Z" fill="#173D32" opacity="0.55"/>
+  <rect x="420" y="470" width="360" height="200" rx="8" fill="#F3EFE5"/>
+  <path d="M380 480 L600 340 L820 480 Z" fill="#D88945"/>
+  <rect x="470" y="530" width="60" height="70" fill="#2F6B50"/>
+  <rect x="670" y="530" width="60" height="70" fill="#2F6B50"/>
+  <rect x="570" y="560" width="60" height="110" fill="#173D32"/>
+  <rect x="610" y="380" width="30" height="70" fill="#26332D"/>
+  <path d="M625 350 q30 -40 60 -10 q-25 5 -60 10" fill="#DDEBDD" opacity="0.8"/>
+  <text x="60" y="740" font-family="Georgia, serif" font-size="34" fill="#F3EFE5" opacity="0.9">Refugio de montaña · Cumbre</text>
+</svg>

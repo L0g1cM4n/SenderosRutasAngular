@@ -1,0 +1,250 @@
+[
+  {
+    "id": "canon-viento",
+    "nombre": "Cañón del Viento",
+    "descripcion": "Una travesía exigente por el fondo de un cañón modelado por el viento, con pasarelas sobre el río Aliso y miradores colgados en la pared norte. El recorrido combina sombra, humedad y tramos de roca suelta que exigen atención constante.",
+    "region": "Cordillera de los Alisos",
+    "dificultad": "alta",
+    "distanciaKm": 14.2,
+    "duracionHoras": 5.5,
+    "desnivelM": 780,
+    "imagen": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80",
+    "recomendaciones": [
+      "Sal temprano para evitar las horas de más calor en el fondo del cañón.",
+      "No abandones el sendero balizado: hay zonas de roca suelta y caída.",
+      "Lleva calzado con buena sujeción y revisa el estado de las pasarelas.",
+      "Consulta la previsión de tormentas: el cañón se inunda con rapidez."
+    ],
+    "equipamiento": [
+      "Botas de montaña con suela adherente",
+      "2 litros de agua por persona",
+      "Chubasquero y capa térmica",
+      "Frontal y batería de repuesto",
+      "Botiquín básico"
+    ],
+    "puntoInicio": "Portal de los Alisos (ficticio)",
+    "coordenadas": { "lat": 42.401, "lng": -0.512 },
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80", "alt": "Paredes rocosas de un cañón con vegetación de ribera" },
+      { "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=80", "alt": "Cascada entre rocas en un desfiladero boscoso" },
+      { "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80", "alt": "Cumbres nevadas vistas desde un collado" }
+    ]
+  },
+  {
+    "id": "bosque-susurros",
+    "nombre": "Bosque de los Susurros",
+    "descripcion": "Paseo circular entre hayas centenarias y musgo, pensado para disfrutar sin prisa del sonido del bosque. El desnivel es suave y el camino está bien marcado, ideal para iniciarse en el senderismo de montaña.",
+    "region": "Valle de las Nieblas",
+    "dificultad": "baja",
+    "distanciaKm": 6.8,
+    "duracionHoras": 2,
+    "desnivelM": 180,
+    "imagen": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+    "recomendaciones": [
+      "El suelo permanece húmedo todo el año: lleva calzado impermeable.",
+      "Respeta los senderos señalizados para no compactar el musgo.",
+      "En otoño el bosque se llena de setas: no las recojas sin permiso.",
+      "Ideal para familias con niños a partir de seis años."
+    ],
+    "equipamiento": [
+      "Calzado impermeable de media caña",
+      "1 litro de agua",
+      "Chubasquero ligero",
+      "Repelente de insectos en verano",
+      "Cámara o prismáticos"
+    ],
+    "puntoInicio": "Aparcamiento del Hayedo (ficticio)",
+    "coordenadas": { "lat": 42.118, "lng": -1.204 },
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80", "alt": "Sendero de tierra entre árboles altos y musgo" },
+      { "url": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&q=80", "alt": "Luz filtrada entre las hojas de un hayedo" },
+      { "url": "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80", "alt": "Troncos cubiertos de musgo en un bosque húmedo" }
+    ]
+  },
+  {
+    "id": "cresta-halcones",
+    "nombre": "Cresta de los Halcones",
+    "descripcion": "Recorrido aéreo por una cresta estrecha con vistas continuas al valle. Los últimos metros hasta el vértice geodésico requieren usar las manos en dos pasos sencillos de trepada.",
+    "region": "Cordillera de los Alisos",
+    "dificultad": "alta",
+    "distanciaKm": 12.5,
+    "duracionHoras": 6,
+    "desnivelM": 920,
+    "imagen": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+    "recomendaciones": [
+      "No afrontes la cresta con viento fuerte, niebla o suelo mojado.",
+      "Avisa siempre de tu horario previsto de regreso.",
+      "Hay exposición en varios tramos: no es apta para personas con vértigo.",
+      "Lleva agua suficiente: no hay fuentes en todo el recorrido."
+    ],
+    "equipamiento": [
+      "Botas rígidas y bastones",
+      "Casco ligero para el tramo de trepada",
+      "3 litros de agua",
+      "Capa cortavientos",
+      "Silbato y manta de emergencia"
+    ],
+    "puntoInicio": "Collado de las Águilas (ficticio)",
+    "coordenadas": { "lat": 42.455, "lng": -0.486 },
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80", "alt": "Cresta de montaña con nieve y cielo despejado" },
+      { "url": "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=80", "alt": "Arista rocosa sobre un mar de nubes" },
+      { "url": "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1200&q=80", "alt": "Panorámica de valles desde un mirador de altura" }
+    ]
+  },
+  {
+    "id": "lago-espejos",
+    "nombre": "Lago de los Espejos",
+    "descripcion": "Ruta de media montaña que asciende entre pinares hasta una laguna de origen glaciar. Al amanecer, la superficie del lago refleja las cumbres y ofrece uno de los paisajes más fotografiados del club.",
+    "region": "Sierra del Silencio",
+    "dificultad": "media",
+    "distanciaKm": 9.4,
+    "duracionHoras": 3.5,
+    "desnivelM": 420,
+    "imagen": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+    "recomendaciones": [
+      "Madruga para ver el lago en calma y evitar la masificación.",
+      "No te bañes en la laguna: el agua está muy fría incluso en verano.",
+      "Lleva protección solar; la altitud aumenta la radiación.",
+      "No dejes residuos: no hay contenedores en el refugio."
+    ],
+    "equipamiento": [
+      "Calzado de trekking",
+      "2 litros de agua",
+      "Protección solar y gorra",
+      "Bañador y toalla (opcional, sin baño en la laguna)",
+      "Cámara con batería extra"
+    ],
+    "puntoInicio": "Puente de los Pinares (ficticio)",
+    "coordenadas": { "lat": 42.302, "lng": -0.874 },
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80", "alt": "Lago tranquilo rodeado de montañas" },
+      { "url": "https://images.unsplash.com/photo-1439853949127-fa647821eba0?auto=format&fit=crop&w=1200&q=80", "alt": "Reflejo de cumbres en la superficie de un lago" },
+      { "url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80", "alt": "Niebla sobre un bosque de montaña al amanecer" }
+    ]
+  },
+  {
+    "id": "tejos-milenarios",
+    "nombre": "Sendero de los Tejos Milenarios",
+    "descripcion": "Un recorrido cultural y natural que atraviesa un conjunto de tejos centenarios protegidos. El camino alterna pistas forestales y senderos estrechos con pasos de agua y pequeñas cascadas.",
+    "region": "Valle de las Nieblas",
+    "dificultad": "media",
+    "distanciaKm": 11.6,
+    "duracionHoras": 4,
+    "desnivelM": 510,
+    "imagen": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&q=80",
+    "recomendaciones": [
+      "No toques ni arranques corteza de los tejos: son ejemplares protegidos.",
+      "Hay dos cruces de arroyo que pueden crecer con la lluvia.",
+      "El sendero está cerrado temporalmente por nidificación entre abril y junio.",
+      "Lleva bastones para los tramos de piedra húmeda."
+    ],
+    "equipamiento": [
+      "Botas impermeables",
+      "1,5 litros de agua",
+      "Bastones de trekking",
+      "Chubasquero",
+      "Guía de árboles singulares"
+    ],
+    "puntoInicio": "Ermita del Tejo (ficticio)",
+    "coordenadas": { "lat": 42.164, "lng": -1.118 },
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&q=80", "alt": "Bosque denso con niebla entre los troncos" },
+      { "url": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=80", "alt": "Árboles altos vistos desde el suelo del bosque" },
+      { "url": "https://images.unsplash.com/photo-1444927714506-8492d94b4e3d?auto=format&fit=crop&w=1200&q=80", "alt": "Camino de tierra que se pierde entre los árboles" }
+    ]
+  },
+  {
+    "id": "mirador-buitres",
+    "nombre": "Mirador de los Buitres",
+    "descripcion": "Ruta corta y accesible que lleva a un balcón natural sobre el cañón del río Aliso. Es el mejor lugar del club para observar el vuelo de aves rapaces al atardecer.",
+    "region": "Altiplano de Cobre",
+    "dificultad": "baja",
+    "distanciaKm": 4.2,
+    "duracionHoras": 1.5,
+    "desnivelM": 120,
+    "imagen": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+    "recomendaciones": [
+      "No te asomes más allá de la barandilla del mirador.",
+      "Lleva prismáticos para observar las aves sin acercarte.",
+      "Evita las horas centrales del día en verano: no hay sombra.",
+      "El acceso es apto para sillas de ruedas hasta el mirador."
+    ],
+    "equipamiento": [
+      "Calzado cómodo",
+      "1 litro de agua",
+      "Prismáticos",
+      "Gorra y protección solar",
+      "Cámara con teleobjetivo"
+    ],
+    "puntoInicio": "Centro de interpretación (ficticio)",
+    "coordenadas": { "lat": 41.988, "lng": -0.702 },
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80", "alt": "Mirador natural sobre un valle con niebla" },
+      { "url": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1200&q=80", "alt": "Colinas verdes bajo un cielo con nubes" },
+      { "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80", "alt": "Paisaje abierto de montañas suaves al atardecer" }
+    ]
+  },
+  {
+    "id": "circo-glaciares",
+    "nombre": "Circo de los Glaciares",
+    "descripcion": "La ruta más larga del catálogo recorre un circo glaciar y tres lagunas de altura. El terreno es variado y la jornada exige una buena condición física y experiencia previa en montaña.",
+    "region": "Sierra del Silencio",
+    "dificultad": "alta",
+    "distanciaKm": 17.8,
+    "duracionHoras": 7,
+    "desnivelM": 1050,
+    "imagen": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80",
+    "recomendaciones": [
+      "Planifica el regreso con luz de sobra: la ruta no está balizada en el circo.",
+      "Consulta el parte de nieve y evita la zona si hay neveros inestables.",
+      "Lleva orientación propia (mapa y brújula o GPS descargado).",
+      "Es obligatorio avisar a alguien del itinerario y hora de regreso."
+    ],
+    "equipamiento": [
+      "Botas de montaña y polainas",
+      "3 litros de agua y comida de marcha",
+      "Cortavientos y forro polar",
+      "Mapa, brújula y GPS",
+      "Manta de emergencia y silbato"
+    ],
+    "puntoInicio": "Refugio de los Glaciares (ficticio)",
+    "coordenadas": { "lat": 42.351, "lng": -0.961 },
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80", "alt": "Montañas nevadas bajo un cielo estrellado" },
+      { "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80", "alt": "Valle glaciar iluminado por el sol" },
+      { "url": "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=1200&q=80", "alt": "Laguna de alta montaña con reflejos" }
+    ]
+  },
+  {
+    "id": "valle-helechos",
+    "nombre": "Valle de los Helechos",
+    "descripcion": "Ruta familiar que desciende suavemente hasta un valle húmedo cubierto de helechos y pequeños saltos de agua. El regreso se hace por una pista sombreada con excelentes vistas al valle.",
+    "region": "Valle de las Nieblas",
+    "dificultad": "baja",
+    "distanciaKm": 7.5,
+    "duracionHoras": 2.5,
+    "desnivelM": 240,
+    "imagen": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1200&q=80",
+    "recomendaciones": [
+      "El terreno es resbaladizo junto a los saltos de agua.",
+      "Lleva agua suficiente: la fuente del valle no es potable.",
+      "Respeta las zonas de reproducción de anfibios.",
+      "Apto para familias, pero no para carritos de bebé."
+    ],
+    "equipamiento": [
+      "Calzado de senderismo",
+      "1 litro de agua",
+      "Chubasquero ligero",
+      "Repelente de insectos",
+      "Bocadillo para la zona de descanso"
+    ],
+    "puntoInicio": "Casa del Guarda (ficticio)",
+    "coordenadas": { "lat": 42.092, "lng": -1.263 },
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1200&q=80", "alt": "Valle verde con colinas suaves y árboles" },
+      { "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=80", "alt": "Salto de agua rodeado de vegetación" },
+      { "url": "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80", "alt": "Helechos y troncos en un bosque húmedo" }
+    ]
+  }
+]

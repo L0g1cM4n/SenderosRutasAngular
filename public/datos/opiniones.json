@@ -1,0 +1,146 @@
+[
+  {
+    "id": "op-001",
+    "autor": "Marta L.",
+    "puntuacion": 5,
+    "comentario": "Ruta dura pero espectacular. Las pasarelas sobre el río son lo mejor del recorrido.",
+    "fecha": "2026-04-12",
+    "senderoId": "canon-viento"
+  },
+  {
+    "id": "op-002",
+    "autor": "Diego R.",
+    "puntuacion": 4,
+    "comentario": "Muy bonita, aunque el tramo de roca suelta se hace largo. Mejor con bastones.",
+    "fecha": "2026-05-03",
+    "senderoId": "canon-viento"
+  },
+  {
+    "id": "op-003",
+    "autor": "Lucía P.",
+    "puntuacion": 5,
+    "comentario": "Salimos al amanecer y vimos el cañón con niebla. Una experiencia increíble.",
+    "fecha": "2026-06-18",
+    "senderoId": "canon-viento"
+  },
+  {
+    "id": "op-004",
+    "autor": "Andrés M.",
+    "puntuacion": 4,
+    "comentario": "Perfecta para ir con niños. El bosque es precioso y el camino está muy bien marcado.",
+    "fecha": "2026-03-22",
+    "senderoId": "bosque-susurros"
+  },
+  {
+    "id": "op-005",
+    "autor": "Nerea G.",
+    "puntuacion": 5,
+    "comentario": "El silencio del hayedo merece el viaje. Llevad calzado impermeable, hay barro.",
+    "fecha": "2026-05-30",
+    "senderoId": "bosque-susurros"
+  },
+  {
+    "id": "op-006",
+    "autor": "Pablo S.",
+    "puntuacion": 5,
+    "comentario": "La cresta impone, pero las vistas compensan cada paso. No apta si tienes vértigo.",
+    "fecha": "2026-07-05",
+    "senderoId": "cresta-halcones"
+  },
+  {
+    "id": "op-007",
+    "autor": "Carla V.",
+    "puntuacion": 4,
+    "comentario": "Nos pilló niebla en el tramo final y tuvimos que dar la vuelta. Volveremos con mejor tiempo.",
+    "fecha": "2026-08-14",
+    "senderoId": "cresta-halcones"
+  },
+  {
+    "id": "op-008",
+    "autor": "Hugo T.",
+    "puntuacion": 5,
+    "comentario": "El lago al amanecer es una postal. Madrugad, merece la pena.",
+    "fecha": "2026-06-01",
+    "senderoId": "lago-espejos"
+  },
+  {
+    "id": "op-009",
+    "autor": "Inés D.",
+    "puntuacion": 4,
+    "comentario": "Ruta asequible y muy fotogénica. El refugio estaba lleno, conviene reservar.",
+    "fecha": "2026-07-19",
+    "senderoId": "lago-espejos"
+  },
+  {
+    "id": "op-010",
+    "autor": "Sergio A.",
+    "puntuacion": 3,
+    "comentario": "Bonita, pero encontramos bastante gente en el tramo final. Mejor entre semana.",
+    "fecha": "2026-08-02",
+    "senderoId": "lago-espejos"
+  },
+  {
+    "id": "op-011",
+    "autor": "Elena F.",
+    "puntuacion": 5,
+    "comentario": "Los tejos son impresionantes. Se agradece el cierre por nidificación, protege el entorno.",
+    "fecha": "2026-03-15",
+    "senderoId": "tejos-milenarios"
+  },
+  {
+    "id": "op-012",
+    "autor": "Raúl C.",
+    "puntuacion": 4,
+    "comentario": "Ruta tranquila con varios arroyos. Los bastones ayudan en la bajada.",
+    "fecha": "2026-04-27",
+    "senderoId": "tejos-milenarios"
+  },
+  {
+    "id": "op-013",
+    "autor": "Julia N.",
+    "puntuacion": 4,
+    "comentario": "Mirador muy accesible y con unas vistas enormes. Ideal para el atardecer.",
+    "fecha": "2026-05-11",
+    "senderoId": "mirador-buitres"
+  },
+  {
+    "id": "op-014",
+    "autor": "Tomás B.",
+    "puntuacion": 5,
+    "comentario": "Vimos tres buitres volando muy cerca. Llevad prismáticos y paciencia.",
+    "fecha": "2026-06-23",
+    "senderoId": "mirador-buitres"
+  },
+  {
+    "id": "op-015",
+    "autor": "Alba R.",
+    "puntuacion": 5,
+    "comentario": "La ruta más completa que he hecho en el club. Las tres lagunas son un regalo.",
+    "fecha": "2026-07-28",
+    "senderoId": "circo-glaciares"
+  },
+  {
+    "id": "op-016",
+    "autor": "Marcos E.",
+    "puntuacion": 4,
+    "comentario": "Jornada larga y exigente. El refugio de salida es cómodo y el desayuno temprano ayuda.",
+    "fecha": "2026-08-09",
+    "senderoId": "circo-glaciares"
+  },
+  {
+    "id": "op-017",
+    "autor": "Clara H.",
+    "puntuacion": 4,
+    "comentario": "Muy buena para iniciarse. Los saltos de agua son perfectos para una parada.",
+    "fecha": "2026-04-05",
+    "senderoId": "valle-helechos"
+  },
+  {
+    "id": "op-018",
+    "autor": "Iván O.",
+    "puntuacion": 5,
+    "comentario": "Un valle muy verde y tranquilo. Fuimos con niños y disfrutaron muchísimo.",
+    "fecha": "2026-09-01",
+    "senderoId": "valle-helechos"
+  }
+]

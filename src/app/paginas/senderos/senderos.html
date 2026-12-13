@@ -17,6 +17,18 @@
 <section class="seccion seccion--beige">
   <div class="contenedor">
     <div class="catalogo__herramientas">
+      @if (aviso() === 'sin-favoritos') {
+        <div class="alerta alerta--info" role="status">
+          <span aria-hidden="true">♡</span>
+          <div>
+            <strong>Guarda un sendero para ver tus favoritos.</strong>
+            <p>
+              Todavía no tienes rutas guardadas. Pulsa el corazón de cualquier tarjeta y aparecerán
+              aquí para consultarlas cuando quieras.
+            </p>
+          </div>
+        </div>
+      }
       <app-buscador
         [valor]="texto()"
         [etiqueta]="'Buscar senderos por nombre o región'"
@@ -51,7 +63,7 @@
     @if (cargando()) {
       <app-indicador-carga mensaje="Cargando el catálogo de senderos…" />
     } @else if (error()) {
-      <app-mensaje-error [mensaje]="error()!" [mostrarReintento]="false" />
+      <app-mensaje-error [mensaje]="error()!" (reintentar)="catalogo.recargar()" />
     } @else if (filtrados().length === 0) {
       <app-estado-vacio
         titulo="Ningún sendero coincide con los filtros"

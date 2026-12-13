@@ -1,0 +1,102 @@
+Evidencias de los errores TypeScript TS2322 y TS2741
+=====================================================
+
+Fecha: 2026-12-09 (hora local; la salida del build registra 2026-12-10T04:53Z)
+Proyecto: SENDEROS 2.0
+TypeScript: 6.0.3
+
+Método
+------
+Se creó un archivo temporal `evidencias-tipos.ts` en la raíz del proyecto,
+fuera de `src/` y fuera del `include` de `tsconfig.app.json`. El archivo
+importa las interfaces reales del proyecto:
+
+  - `src/app/modelos/refugio.ts`  → interfaz `Refugio`
+  - `src/app/modelos/sendero.ts`  → interfaz `Sendero`
+
+No se modificó ningún archivo de producción. El archivo temporal se eliminó
+después de capturar las salidas.
+
+Fragmento con los errores (primera versión)
+-------------------------------------------
+```ts
+import type { Refugio } from './src/app/modelos/refugio';
+import type { Sendero } from './src/app/modelos/sendero';
+
+export const refugioIncompleto: Refugio = {
+  id: 'refugio-1',
+  nombre: 'Refugio de prueba',
+  capacidad: 20,
+  senderoId: 'sendero-1',
+  servicios: ['camas'],
+  descripcion: 'Refugio usado para documentar el error TS2741.',
+  imagen: 'imagenes/refugio.svg',
+  ubicacion: 'Ubicación ficticia',
+};
+
+export const senderoConDistanciaInvalida: Sendero = {
+  id: 'sendero-1',
+  nombre: 'Sendero de prueba',
+  descripcion: 'Sendero usado para documentar el error TS2322.',
+  region: 'Región de prueba',
+  dificultad: 'media',
+  distanciaKm: 'ocho',
+  duracionHoras: 3,
+  desnivelM: 400,
+  imagen: 'imagenes/sendero.svg',
+  recomendaciones: [],
+  equipamiento: [],
+  puntoInicio: 'Punto ficticio',
+  coordenadas: { lat: 0, lng: 0 },
+  fotos: [],
+};
+```
+
+Comando ejecutado
+-----------------
+```bash
+npx tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module preserve --moduleResolution bundler evidencias-tipos.ts
+```
+
+Salida real (exit code 1)
+-------------------------
+```text
+evidencias-tipos.ts(4,14): error TS2741: Property 'tieneAgua' is missing in type '{ id: string; nombre: string; capacidad: number; senderoId: string; servicios: "camas"[]; descripcion: string; imagen: string; ubicacion: string; }' but required in type 'Refugio'.
+evidencias-tipos.ts(21,3): error TS2322: Type 'string' is not assignable to type 'number'.
+```
+
+Explicación
+-----------
+- TS2741: `Refugio` declara `tieneAgua: boolean` como propiedad obligatoria.
+  El objeto literal no la incluye y TypeScript rechaza la asignación.
+- TS2322: `Sendero` declara `distanciaKm: number`. El valor `'ocho'` es de
+  tipo `string` y no se puede asignar a `number`.
+
+Corrección aplicada al archivo temporal
+---------------------------------------
+```ts
+  senderoId: 'sendero-1',
+  tieneAgua: true,          // propiedad obligatoria que faltaba (TS2741)
+  servicios: ['camas'],
+```
+
+```ts
+  distanciaKm: 8,           // number en lugar de 'ocho' (TS2322)
+```
+
+Comando de comprobación
+-----------------------
+```bash
+npx tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module preserve --moduleResolution bundler evidencias-tipos.ts
+```
+
+Salida real (exit code 0)
+-------------------------
+```text
+sin errores
+```
+
+Limpieza
+--------
+El archivo temporal `evidencias-tipos.ts` se eliminó al terminar. No quedó
+ningún archivo con errores de tipos dentro del proyecto.

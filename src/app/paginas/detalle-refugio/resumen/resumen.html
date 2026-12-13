@@ -1,0 +1,13 @@
+@if (refugio(); as alojamiento) {
+  <h2>Sobre este refugio</h2>
+  <p class="resumen__descripcion">{{ alojamiento.descripcion }}</p>
+
+  <h2>Ubicación</h2>
+  <div class="alerta alerta--info">
+    <span aria-hidden="true">📍</span>
+    <p>
+      <strong>{{ alojamiento.ubicacion }}</strong><br />
+      Ubicación ficticia y demostrativa. No corresponde a un refugio ni a una dirección real.
+    </p>
+  </div>
+}

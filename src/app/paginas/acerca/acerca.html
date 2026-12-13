@@ -1,0 +1,101 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Acerca del club</span>
+    </nav>
+    <p class="antetitulo">Quiénes somos</p>
+    <h1>Acerca del club</h1>
+    <p class="cabecera-pagina__texto">
+      {{ club.nombre }} es una comunidad ficticia de personas que comparten rutas, refugios y
+      buenas prácticas de montaña. Desde {{ club.anio - 28 }} caminamos con el mismo lema:
+      {{ club.lema }}
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor acerca__presentacion">
+    <div class="acerca__texto">
+      <p class="antetitulo">Nuestra historia</p>
+      <h2>Un club de montaña hecho para compartir</h2>
+      <p>
+        Empezamos como un pequeño grupo de amigos que se reunía cada fin de semana para recorrer
+        los valles cercanos. Con los años, el club creció hasta reunir a más de mil socios y socias,
+        pero mantuvimos la misma idea: la montaña se disfruta mejor cuando se camina con cabeza y
+        en buena compañía.
+      </p>
+      <p>
+        Hoy publicamos rutas señalizadas, mantenemos información actualizada de refugios y
+        organizamos salidas guiadas. Todo el contenido de esta demostración es ficticio y está
+        pensado para aprender a construir aplicaciones web con Angular.
+      </p>
+
+      <div class="fila acerca__acciones">
+        <a class="btn btn--primario" routerLink="/senderos">Explorar senderos</a>
+        <a class="btn btn--secundario" routerLink="/contacto">Hablar con el club</a>
+      </div>
+    </div>
+
+    <aside class="acerca__ficha tarjeta" aria-label="Datos del club">
+      <h3>El club en cifras</h3>
+      <dl>
+        <div>
+          <dt>Fundación</dt>
+          <dd>{{ club.anio - 28 }}</dd>
+        </div>
+        <div>
+          <dt>Rutas señalizadas</dt>
+          <dd>8</dd>
+        </div>
+        <div>
+          <dt>Refugios</dt>
+          <dd>6</dd>
+        </div>
+        <div>
+          <dt>Sedes</dt>
+          <dd>{{ club.direccion }}</dd>
+        </div>
+      </dl>
+      <p class="acerca__nota">
+        Datos y ubicaciones ficticias con fines académicos.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<section class="seccion seccion--blanca">
+  <div class="contenedor">
+    <div class="encabezado-seccion">
+      <div>
+        <p class="antetitulo">Lo que nos mueve</p>
+        <h2>Tres compromisos del club</h2>
+      </div>
+    </div>
+
+    <div class="rejilla rejilla--3">
+      @for (valor of valores; track valor.titulo) {
+        <article class="tarjeta acerca__valor">
+          <span class="acerca__icono" aria-hidden="true">{{ valor.icono }}</span>
+          <h3>{{ valor.titulo }}</h3>
+          <p>{{ valor.texto }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="seccion cta">
+  <div class="contenedor cta__caja">
+    <div>
+      <p class="antetitulo">Antes de salir</p>
+      <h2>La seguridad no es un extra</h2>
+      <p>
+        Consulta la guía del club antes de tu próxima salida. Son solo tres reglas, pero marcan la
+        diferencia.
+      </p>
+    </div>
+    <a class="btn btn--primario" routerLink="/guia">Leer la guía de seguridad</a>
+  </div>
+</section>

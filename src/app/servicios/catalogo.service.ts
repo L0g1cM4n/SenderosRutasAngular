@@ -1,11 +1,8 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, finalize, map, of, shareReplay, tap } from 'rxjs';
-import {
-  CriterioOrden,
-  FiltrosCatalogo,
-  Sendero,
-} from '../modelos/sendero';
+import { Injectable, Injector, computed, inject, signal } from '@angular/core';
+import { httpResource } from '@angular/common/http';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { Observable, filter, map, take } from 'rxjs';
+import { CriterioOrden, FiltrosCatalogo, Sendero } from '../modelos/sendero';
 
 const URL_SENDEROS = 'datos/senderos.json';
 
@@ -17,59 +14,95 @@ const PESO_DIFICULTAD: Readonly<Record<Sendero['dificultad'], number>> = {
 
 @Injectable({ providedIn: 'root' })
 export class CatalogoService {
-  private readonly http = inject(HttpClient);
-  private readonly _senderos = signal<readonly Sendero[]>([]);
-  private readonly _cargando = signal(false);
-  private readonly _error = signal<string | null>(null);
-  private peticion$?: Observable<readonly Sendero[]>;
+  private readonly injector = inject(Injector);
+  private readonly url = signal<string | undefined>(undefined);
 
-  readonly senderos = this._senderos.asReadonly();
-  readonly cargando = this._cargando.asReadonly();
-  readonly error = this._error.asReadonly();
-  readonly total = computed(() => this._senderos().length);
+  /**
+   * Recurso HTTP perezoso: no lanza la petición hasta que alguien llama a
+   * `cargar()` o `obtenerPorId$()`. Así se conserva el comportamiento de
+   * carga bajo demanda que ya tenían las páginas.
+   */
+  readonly recurso = httpResource<Sendero[]>(() => this.url(), {
+    defaultValue: [],
+  });
+
+  readonly senderos = computed<readonly Sendero[]>(() =>
+    this.recurso.hasValue() ? this.recurso.value() : [],
+  );
+
+  readonly cargando = this.recurso.isLoading;
+
+  readonly error = computed(() =>
+    this.recurso.error() ? 'No se pudieron cargar los senderos. Inténtalo de nuevo.' : null,
+  );
+
+  readonly total = computed(() => this.senderos().length);
+
   readonly regiones = computed(() =>
-    [...new Set(this._senderos().map((sendero) => sendero.region))].sort((a, b) =>
+    [...new Set(this.senderos().map((sendero) => sendero.region))].sort((a, b) =>
       a.localeCompare(b, 'es'),
     ),
   );
-  readonly destacados = computed(() => this._senderos().slice(0, 3));
 
+  readonly destacados = computed(() => this.senderos().slice(0, 3));
+
+  /** Inicia la carga si aún no se ha hecho y reintenta si el recurso falló. */
   cargar(): void {
-    this.asegurarCargados().subscribe();
+    if (!this.url()) {
+      this.url.set(URL_SENDEROS);
+      return;
+    }
+
+    const estado = this.recurso.status();
+    if (estado === 'error' || estado === 'idle') {
+      this.recurso.reload();
+    }
   }
 
-  asegurarCargados(): Observable<readonly Sendero[]> {
-    if (!this.peticion$) {
-      this._cargando.set(true);
-      this.peticion$ = this.http.get<Sendero[]>(URL_SENDEROS).pipe(
-        tap((lista) => {
-          this._senderos.set(lista);
-          this._error.set(null);
-        }),
-        catchError(() => {
-          this._error.set('No se pudieron cargar los senderos. Inténtalo de nuevo.');
-          return of([] as readonly Sendero[]);
-        }),
-        finalize(() => this._cargando.set(false)),
-        shareReplay({ bufferSize: 1, refCount: false }),
-      );
+  /** Fuerza una nueva petición conservando el sendero ya cargado si lo hubiera. */
+  recargar(): void {
+    if (!this.url()) {
+      this.url.set(URL_SENDEROS);
+      return;
     }
-    return this.peticion$;
+
+    this.recurso.reload();
   }
 
   obtenerPorId(id: string): Sendero | undefined {
-    return this._senderos().find((sendero) => sendero.id === id);
+    return this.senderos().find((sendero) => sendero.id === id);
   }
 
+  /**
+   * Espera al estado terminal del recurso, activando la carga si todavía no
+   * se había iniciado. Si había un error previo, lo descarta y reintenta una
+   * vez, igual que hacía la caché descartable anterior.
+   */
   obtenerPorId$(id: string): Observable<Sendero | undefined> {
-    return this.asegurarCargados().pipe(
-      map((lista) => lista.find((sendero) => sendero.id === id)),
+    const errorPrevio = this.recurso.status() === 'error' ? this.recurso.error() : undefined;
+
+    this.cargar();
+
+    return toObservable(this.recurso.status, { injector: this.injector }).pipe(
+      filter((estado) => estado === 'resolved' || estado === 'error'),
+      // Ignora el error que ya estaba presente antes de iniciar esta consulta.
+      filter((estado) => !(estado === 'error' && this.recurso.error() === errorPrevio)),
+      take(1),
+      map(() => {
+        const error = this.recurso.error();
+        if (error) {
+          throw error;
+        }
+        return this.recurso.hasValue()
+          ? this.recurso.value().find((sendero) => sendero.id === id)
+          : undefined;
+      }),
     );
   }
 
   filtrar(filtros: FiltrosCatalogo): readonly Sendero[] {
     const texto = filtros.texto.trim().toLowerCase();
-    const resultado = this._senderos().filter((sendero) => {
+    const resultado = this.senderos().filter((sendero) => {
       const coincideTexto =
         !texto ||
         sendero.nombre.toLowerCase().includes(texto) ||
@@ -93,9 +126,7 @@ export class CatalogoService {
       case 'desnivel':
         return copia.sort((a, b) => b.desnivelM - a.desnivelM);
       case 'dificultad':
-        return copia.sort(
-          (a, b) => PESO_DIFICULTAD[b.dificultad] - PESO_DIFICULTAD[a.dificultad],
-        );
+        return copia.sort((a, b) => PESO_DIFICULTAD[b.dificultad] - PESO_DIFICULTAD[a.dificultad]);
       case 'nombre':
       default:
         return copia.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));

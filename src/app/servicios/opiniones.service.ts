@@ -1,47 +1,55 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { catchError, finalize, of } from 'rxjs';
+import { Injectable, computed, signal } from '@angular/core';
+import { httpResource } from '@angular/common/http';
 import { NuevaOpinion, Opinion } from '../modelos/opinion';
+import { fechaLocalISO } from '../utilidades/fecha-local';
 
 const URL_OPINIONES = 'datos/opiniones.json';
 
 @Injectable({ providedIn: 'root' })
 export class OpinionesService {
-  private readonly http = inject(HttpClient);
-  private readonly _opiniones = signal<readonly Opinion[]>([]);
-  private readonly _cargando = signal(false);
-  private readonly _error = signal<string | null>(null);
-  private cargado = false;
+  private readonly _senderoId = signal<string | undefined>(undefined);
+  private readonly _locales = signal<readonly Opinion[]>([]);
 
-  readonly opiniones = this._opiniones.asReadonly();
-  readonly cargando = this._cargando.asReadonly();
-  readonly error = this._error.asReadonly();
+  /**
+   * Recurso reactivo por sendero. El parámetro `senderoId` identifica la
+   * petición, pero el archivo JSON de demostración es estático: el filtrado
+   * efectivo se hace siempre en `porSendero()`.
+   */
+  readonly recurso = httpResource<Opinion[]>(
+    () => {
+      const senderoId = this._senderoId();
+      return senderoId ? { url: URL_OPINIONES, params: { senderoId } } : undefined;
+    },
+    { defaultValue: [] },
+  );
 
-  cargar(forzar = false): void {
-    if ((this.cargado && !forzar) || this._cargando()) {
-      return;
+  private readonly remotas = computed<readonly Opinion[]>(() =>
+    this.recurso.hasValue() ? this.recurso.value() : [],
+  );
+
+  readonly opiniones = computed<readonly Opinion[]>(() => [...this._locales(), ...this.remotas()]);
+
+  readonly cargando = this.recurso.isLoading;
+
+  readonly error = computed(() =>
+    this.recurso.error() ? 'No se pudieron cargar las opiniones.' : null,
+  );
+
+  readonly total = computed(() => this.opiniones().length);
+
+  /** Fija el sendero activo; cambiar de id dispara una nueva petición reactiva. */
+  cargar(senderoId: string): void {
+    if (this._senderoId() !== senderoId) {
+      this._senderoId.set(senderoId);
     }
-    this._cargando.set(true);
-    this.http
-      .get<Opinion[]>(URL_OPINIONES)
-      .pipe(
-        catchError(() => {
-          this._error.set('No se pudieron cargar las opiniones.');
-          return of([] as Opinion[]);
-        }),
-        finalize(() => this._cargando.set(false)),
-      )
-      .subscribe((opiniones) => {
-        this._opiniones.set(opiniones);
-        if (opiniones.length > 0) {
-          this._error.set(null);
-        }
-        this.cargado = true;
-      });
+  }
+
+  recargar(): void {
+    this.recurso.reload();
   }
 
   porSendero(senderoId: string): readonly Opinion[] {
-    return this._opiniones()
+    return this.opiniones()
       .filter((opinion) => opinion.senderoId === senderoId)
       .sort((a, b) => b.fecha.localeCompare(a.fecha));
   }
@@ -61,12 +69,10 @@ export class OpinionesService {
       autor: nueva.autor.trim(),
       puntuacion: nueva.puntuacion,
       comentario: nueva.comentario.trim(),
-      fecha: new Date().toISOString().slice(0, 10),
+      fecha: fechaLocalISO(),
       senderoId: nueva.senderoId,
     };
-    this._opiniones.update((opiniones) => [opinion, ...opiniones]);
+    this._locales.update((opiniones) => [opinion, ...opiniones]);
     return opinion;
   }
-
-  readonly total = computed(() => this._opiniones().length);
 }

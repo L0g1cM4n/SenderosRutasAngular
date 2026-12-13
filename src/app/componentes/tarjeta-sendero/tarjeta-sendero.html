@@ -10,9 +10,19 @@
         [alt]="'Paisaje del sendero ' + sendero().nombre"
       />
     </a>
-    <span class="chip chip--dificultad-{{ sendero().dificultad }} tarjeta-sendero__dificultad">
-      {{ etiquetaDificultad(sendero().dificultad) }}
-    </span>
+    @let dificultad = sendero().dificultad;
+    @switch (dificultad) {
+      @case ('baja') {
+        <span class="chip chip--dificultad-baja tarjeta-sendero__dificultad">Baja</span>
+      }
+      @case ('media') {
+        <span class="chip chip--dificultad-media tarjeta-sendero__dificultad">Media</span>
+      }
+      @case ('alta') {
+        <span class="chip chip--dificultad-alta tarjeta-sendero__dificultad">Alta</span>
+      }
+      @default never;
+    }
     <button
       type="button"
       class="tarjeta-sendero__favorito"
@@ -35,7 +45,7 @@
     <p class="tarjeta-sendero__descripcion">{{ sendero().descripcion }}</p>
 
     <ul class="tarjeta-sendero__datos" aria-label="Datos del sendero">
-      <li><span aria-hidden="true">📏</span> {{ sendero().distanciaKm }} km</li>
+      <li><app-insignia-distancia [km]="sendero().distanciaKm" /></li>
       <li><span aria-hidden="true">⏱️</span> {{ sendero().duracionHoras }} h</li>
       <li><span aria-hidden="true">⛰️</span> +{{ sendero().desnivelM }} m</li>
     </ul>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ETIQUETA_SERVICIO, ICONO_SERVICIO, Refugio } from '../../modelos/refugio';
 import { ImagenConFallback } from '../imagen-con-fallback/imagen-con-fallback';
@@ -13,6 +13,11 @@ import { ImagenConFallback } from '../imagen-con-fallback/imagen-con-fallback';
 export class TarjetaRefugio {
   readonly refugio = input.required<Refugio>();
   readonly senderoNombre = input('');
+  readonly reservar = output<string>();
+
+  protected solicitarReserva(): void {
+    this.reservar.emit(this.refugio().id);
+  }
 
   protected etiqueta(servicio: Refugio['servicios'][number]): string {
     return ETIQUETA_SERVICIO[servicio];

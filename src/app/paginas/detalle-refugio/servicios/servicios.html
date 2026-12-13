@@ -1,0 +1,17 @@
+@if (refugio(); as alojamiento) {
+  <h2>Servicios</h2>
+  <ul class="detalle-refugio__servicios">
+    @for (servicio of alojamiento.servicios; track servicio) {
+      <li class="tarjeta servicio">
+        <span class="servicio__icono" aria-hidden="true">{{ icono(servicio) }}</span>
+        <strong>{{ etiqueta(servicio) }}</strong>
+      </li>
+    }
+    <li class="tarjeta servicio" [class.servicio--no]="!alojamiento.tieneAgua">
+      <span class="servicio__icono" aria-hidden="true">{{
+        alojamiento.tieneAgua ? '💧' : '🚱'
+      }}</span>
+      <strong>{{ alojamiento.tieneAgua ? 'Agua potable' : 'Sin agua potable' }}</strong>
+    </li>
+  </ul>
+}

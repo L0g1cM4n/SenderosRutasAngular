@@ -24,13 +24,13 @@ describe('RecientesService', () => {
     expect(servicio.ids()).toEqual(['canon-viento', 'lago-espejos']);
   });
 
-  it('conserva como máximo cinco rutas recientes', () => {
-    for (const id of ['a', 'b', 'c', 'd', 'e', 'f']) {
+  it('conserva como máximo tres rutas recientes sin repetir', () => {
+    for (const id of ['a', 'b', 'c', 'a', 'd']) {
       servicio.registrar(id);
     }
 
-    expect(servicio.ids()).toHaveLength(5);
-    expect(servicio.ids()).toEqual(['f', 'e', 'd', 'c', 'b']);
+    expect(servicio.ids()).toHaveLength(3);
+    expect(servicio.ids()).toEqual(['d', 'a', 'c']);
     expect(JSON.parse(localStorage.getItem(CLAVE) ?? '[]')).toEqual(servicio.ids());
   });
 

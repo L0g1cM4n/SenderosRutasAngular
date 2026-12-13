@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CriterioOrden, Dificultad, Sendero } from '../../modelos/sendero';
@@ -35,6 +35,9 @@ const CRITERIOS: readonly CriterioOrden[] = [
   styleUrl: './senderos.css',
 })
 export class Senderos {
+  /** Llega desde la URL cuando el guard de favoritos devuelve al catálogo. */
+  readonly aviso = input<string>();
+
   protected readonly catalogo = inject(CatalogoService);
   private readonly favoritos = inject(FavoritosService);
   private readonly ruta = inject(ActivatedRoute);

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Footer } from './componentes/footer/footer';
 import { Navbar } from './componentes/navbar/navbar';
@@ -10,4 +10,6 @@ import { Navbar } from './componentes/navbar/navbar';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  protected readonly titulo = signal('Senderos');
+}

@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+h2 {
+  margin-top: 2rem;
+}
+
+h2:first-child {
+  margin-top: 0;
+}
+
+.detalle-refugio__servicios {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0.8rem;
+}
+
+.servicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.1rem;
+  text-align: center;
+}
+
+.servicio:hover {
+  transform: none;
+}
+
+.servicio__icono {
+  font-size: 1.7rem;
+}
+
+.servicio--no {
+  opacity: 0.75;
+}

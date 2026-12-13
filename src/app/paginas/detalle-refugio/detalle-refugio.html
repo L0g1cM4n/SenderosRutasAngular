@@ -27,45 +27,39 @@
     </div>
   </section>
 
+  <div class="contenedor">
+    <nav class="pestanas" aria-label="Secciones del refugio">
+      <a routerLink="resumen" routerLinkActive="activa">Resumen</a>
+      <a routerLink="servicios" routerLinkActive="activa">Servicios</a>
+    </nav>
+  </div>
+
   <section class="seccion seccion--beige">
     <div class="contenedor detalle-refugio">
       <div class="detalle-refugio__principal">
-        <h2>Sobre este refugio</h2>
-        <p>{{ alojamiento.descripcion }}</p>
-
-        <h2>Servicios</h2>
-        <ul class="detalle-refugio__servicios">
-          @for (servicio of alojamiento.servicios; track servicio) {
-            <li class="tarjeta servicio">
-              <span class="servicio__icono" aria-hidden="true">{{ icono(servicio) }}</span>
-              <strong>{{ etiqueta(servicio) }}</strong>
-            </li>
-          }
-          <li class="tarjeta servicio" [class.servicio--no]="!alojamiento.tieneAgua">
-            <span class="servicio__icono" aria-hidden="true">{{ alojamiento.tieneAgua ? '💧' : '🚱' }}</span>
-            <strong>{{ alojamiento.tieneAgua ? 'Agua potable' : 'Sin agua potable' }}</strong>
-          </li>
-        </ul>
-
-        <h2>Ubicación</h2>
-        <div class="alerta alerta--info">
-          <span aria-hidden="true">📍</span>
-          <p>
-            <strong>{{ alojamiento.ubicacion }}</strong><br />
-            Ubicación ficticia y demostrativa. No corresponde a un refugio ni a una dirección
-            real.
-          </p>
-        </div>
+        <router-outlet />
       </div>
 
       <aside class="detalle-refugio__lateral">
         <div class="tarjeta ficha-refugio">
           <h3>Datos prácticos</h3>
           <dl>
-            <div><dt>Capacidad</dt><dd>{{ alojamiento.capacidad }} personas</dd></div>
-            <div><dt>Agua</dt><dd>{{ alojamiento.tieneAgua ? 'Sí' : 'No' }}</dd></div>
-            <div><dt>Servicios</dt><dd>{{ alojamiento.servicios.length }}</dd></div>
-            <div><dt>Identificador</dt><dd>{{ alojamiento.id }}</dd></div>
+            <div>
+              <dt>Capacidad</dt>
+              <dd>{{ alojamiento.capacidad }} personas</dd>
+            </div>
+            <div>
+              <dt>Agua</dt>
+              <dd>{{ alojamiento.tieneAgua ? 'Sí' : 'No' }}</dd>
+            </div>
+            <div>
+              <dt>Servicios</dt>
+              <dd>{{ alojamiento.servicios.length }}</dd>
+            </div>
+            <div>
+              <dt>Identificador</dt>
+              <dd>{{ alojamiento.id }}</dd>
+            </div>
           </dl>
 
           @if (sendero(); as ruta) {
@@ -79,9 +73,24 @@
             </p>
           }
 
-          <a class="btn btn--secundario btn--bloque" routerLink="/refugios">Ver todos los refugios</a>
+          <a class="btn btn--secundario btn--bloque" routerLink="/refugios"
+            >Ver todos los refugios</a
+          >
         </div>
       </aside>
+    </div>
+  </section>
+} @else if (cargando()) {
+  <section class="seccion">
+    <div class="contenedor">
+      <app-indicador-carga mensaje="Cargando el refugio…" />
+    </div>
+  </section>
+} @else if (error()) {
+  <section class="seccion">
+    <div class="contenedor">
+      <app-mensaje-error [mensaje]="error()!" (reintentar)="reintentar()" />
+      <a class="btn btn--secundario" routerLink="/refugios">Volver a refugios</a>
     </div>
   </section>
 } @else {

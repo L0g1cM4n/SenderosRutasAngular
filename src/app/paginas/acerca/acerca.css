@@ -1,0 +1,146 @@
+.cabecera-pagina {
+  background:
+    linear-gradient(180deg, rgba(23, 61, 50, 0.94), rgba(23, 61, 50, 0.8)),
+    url('/imagenes/fallback-hero.svg') center / cover no-repeat;
+  color: var(--blanco);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.cabecera-pagina h1 {
+  color: var(--blanco);
+  margin-bottom: 0.5rem;
+}
+
+.cabecera-pagina__texto {
+  max-width: 64ch;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+  color: rgba(221, 235, 221, 0.8);
+  flex-wrap: wrap;
+}
+
+.migas a {
+  color: rgba(221, 235, 221, 0.95);
+}
+
+.acerca__presentacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.75fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+.acerca__texto p {
+  color: var(--texto-suave);
+}
+
+.acerca__acciones {
+  margin-top: 1.4rem;
+}
+
+.acerca__ficha {
+  padding: 1.4rem;
+}
+
+.acerca__ficha h3 {
+  margin-bottom: 0.9rem;
+}
+
+.acerca__ficha dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.acerca__ficha dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px dashed var(--borde);
+  padding-bottom: 0.55rem;
+}
+
+.acerca__ficha dt {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.acerca__ficha dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.acerca__nota {
+  margin: 1rem 0 0;
+  font-size: 0.76rem;
+  color: var(--texto-suave);
+}
+
+.acerca__valor {
+  padding: 1.5rem;
+}
+
+.acerca__icono {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  font-size: 1.4rem;
+}
+
+.acerca__valor h3 {
+  margin-bottom: 0.4rem;
+}
+
+.acerca__valor p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.cta {
+  background: var(--beige);
+}
+
+.cta__caja {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  box-shadow: var(--sombra-sm);
+}
+
+.cta__caja h2 {
+  margin-bottom: 0.3rem;
+}
+
+.cta__caja p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 900px) {
+  .acerca__presentacion {
+    grid-template-columns: 1fr;
+  }
+}

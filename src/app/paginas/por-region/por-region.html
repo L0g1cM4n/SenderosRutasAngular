@@ -1,0 +1,56 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a routerLink="/senderos">Senderos</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ nombreRegion() }}</span>
+    </nav>
+    <p class="antetitulo">Rutas por región</p>
+    <h1>Senderos en {{ nombreRegion() }}</h1>
+    <p class="cabecera-pagina__texto">
+      Rutas del club situadas en esta región. Consulta distancia, desnivel y dificultad antes de
+      planificar la salida.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor">
+    @if (cargando()) {
+      <app-indicador-carga mensaje="Cargando los senderos de la región…" />
+    } @else if (error()) {
+      <app-mensaje-error [mensaje]="error()!" (reintentar)="recargar()" />
+    } @else if (visibles().length === 0) {
+      <app-estado-vacio
+        titulo="No conocemos senderos en esta región"
+        texto="Puede que el enlace esté mal escrito o que todavía no hayamos publicado rutas aquí. Vuelve al catálogo para ver todas las opciones."
+        icono="🗺️"
+      >
+        <a class="btn btn--primario" routerLink="/senderos">Ver todos los senderos</a>
+      </app-estado-vacio>
+    } @else {
+      <div class="region__resumen">
+        <p>
+          <strong>{{ visibles().length }}</strong>
+          {{ visibles().length === 1 ? 'sendero disponible' : 'senderos disponibles' }}
+          en {{ nombreRegion() }}
+        </p>
+        <a class="btn btn--secundario btn--pequeno" routerLink="/senderos">
+          Ver catálogo completo
+        </a>
+      </div>
+
+      <div class="rejilla">
+        @for (sendero of visibles(); track sendero.id) {
+          <app-tarjeta-sendero
+            [sendero]="sendero"
+            [favorito]="esFavorito(sendero.id)"
+            (alternarFavorito)="alternarFavorito($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</section>

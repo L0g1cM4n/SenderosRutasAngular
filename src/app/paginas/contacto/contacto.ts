@@ -10,6 +10,7 @@ import {
   required,
 } from '@angular/forms/signals';
 import { CLUB } from '../../datos/club';
+import { ConCambios } from '../../guards/cambios.guard';
 
 interface ModeloContacto {
   nombre: string;
@@ -30,7 +31,7 @@ const MODELO_INICIAL: ModeloContacto = {
   templateUrl: './contacto.html',
   styleUrl: './contacto.css',
 })
-export class Contacto {
+export class Contacto implements ConCambios {
   protected readonly club = CLUB;
   protected readonly enviado = signal(false);
   protected readonly modelo = signal<ModeloContacto>({ ...MODELO_INICIAL });
@@ -57,6 +58,10 @@ export class Contacto {
       },
     },
   );
+
+  tieneCambios(): boolean {
+    return this.formulario().dirty();
+  }
 
   protected errorDe(campo: keyof ModeloContacto): string {
     const estado = this.formulario[campo]();

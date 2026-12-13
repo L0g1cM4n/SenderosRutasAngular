@@ -23,7 +23,7 @@ export const CUENTAS_DEMO: readonly CuentaDemo[] = [
   {
     correo: 'visitante@cumbre.demo',
     clave: 'cumbre2026',
-    descripcion: 'Cuenta de visitante para explorar favoritos y planificación.',
+    descripcion: 'Cuenta de visitante para guardar favoritos y planificar salidas.',
     usuario: {
       id: 'usr-visitante',
       nombre: 'Elena Senderista',
@@ -34,7 +34,7 @@ export const CUENTAS_DEMO: readonly CuentaDemo[] = [
   {
     correo: 'guia@cumbre.demo',
     clave: 'cumbre2026',
-    descripcion: 'Cuenta de guía con acceso a la vista beta del mapa 3D.',
+    descripcion: 'Cuenta de guía con acceso al panel de administración del club.',
     usuario: {
       id: 'usr-guia',
       nombre: 'Iker Cumbre',

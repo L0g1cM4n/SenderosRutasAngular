@@ -14,6 +14,7 @@ import {
 } from '@angular/forms/signals';
 import { ConCambios } from '../../../guards/cambios.guard';
 import { Sendero } from '../../../modelos/sendero';
+import { fechaLocalISO } from '../../../utilidades/fecha-local';
 
 export interface PlanSalida {
   nombre: string;
@@ -43,7 +44,7 @@ const CLAVE_PLANES = 'senderos.planes.v1';
 export class Planear implements ConCambios {
   readonly sendero = input<Sendero | null>(null);
 
-  protected readonly hoy = new Date().toISOString().slice(0, 10);
+  protected readonly hoy = fechaLocalISO();
   protected readonly confirmado = signal<PlanSalida | null>(null);
   protected readonly equipo = signal<Record<string, boolean>>({});
   protected readonly modelo = signal<PlanSalida>({ ...MODELO_INICIAL });
@@ -75,6 +76,14 @@ export class Planear implements ConCambios {
       required(camino.participantes, { message: 'Indica cuántas personas vais.' });
       min(camino.participantes, 1, { message: 'Debe haber al menos 1 participante.' });
       max(camino.participantes, 12, { message: 'El máximo es 12 participantes por salida.' });
+      validate(camino.participantes, ({ value }) =>
+        Number.isInteger(value())
+          ? null
+          : {
+              kind: 'participantesEnteros',
+              message: 'Indica un número entero de participantes.',
+            },
+      );
       maxLength(camino.observaciones, 300, {
         message: 'Las observaciones no pueden superar 300 caracteres.',
       });

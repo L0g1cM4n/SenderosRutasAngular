@@ -1,6 +1,12 @@
 <header class="cabecera">
   <div class="contenedor cabecera__barra">
-    <a routerLink="/" class="marca" (click)="cerrarMenu()" aria-label="Club de Montaña Cumbre, ir al inicio">
+    <a
+      routerLink="/"
+      class="marca"
+      (click)="cerrarMenu()"
+      [attr.aria-label]="titulo() + ' · Club de Montaña Cumbre, ir al inicio'"
+      [title]="titulo()"
+    >
       <span class="marca__icono" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
           <circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="2" />
@@ -10,6 +16,7 @@
       <span class="marca__texto">
         <strong>Cumbre</strong>
         <small>Club de Montaña</small>
+        <span class="visualmente-oculto">{{ titulo() }}</span>
       </span>
     </a>
 
@@ -36,6 +43,7 @@
       <a routerLink="/senderos" routerLinkActive="activo" (click)="cerrarMenu()">Senderos</a>
       <a routerLink="/refugios" routerLinkActive="activo" (click)="cerrarMenu()">Refugios</a>
       <a routerLink="/guia" routerLinkActive="activo" (click)="cerrarMenu()">Guía</a>
+      <a routerLink="/acerca" routerLinkActive="activo" (click)="cerrarMenu()">Acerca</a>
       <a routerLink="/contacto" routerLinkActive="activo" (click)="cerrarMenu()">Contacto</a>
       @if (config.beta()) {
         <a routerLink="/mapa-3d" routerLinkActive="activo" (click)="cerrarMenu()">

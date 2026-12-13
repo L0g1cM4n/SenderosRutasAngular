@@ -1,0 +1,29 @@
+:host {
+  display: inline-flex;
+}
+
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.16rem 0.58rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.insignia--corta {
+  background: var(--verde-claro);
+  color: var(--bosque);
+}
+
+.insignia--media {
+  background: #f6e4c8;
+  color: #6f4319;
+}
+
+.insignia--larga {
+  background: #f4d5d0;
+  color: #7a2e24;
+}

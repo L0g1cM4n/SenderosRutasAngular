@@ -183,6 +183,22 @@
   font-weight: 700;
 }
 
+.refugios__reservas {
+  margin-top: 0.65rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.refugios__reservas strong {
+  color: var(--bosque);
+  font-size: 1.05rem;
+}
+
+.refugios__reservas span {
+  display: block;
+  font-size: 0.78rem;
+}
+
 /* Seguridad */
 
 .seguridad {

@@ -50,11 +50,16 @@
       <p class="refugios__resumen">
         <strong>{{ filtrados().length }}</strong> refugios disponibles
       </p>
+      <p class="refugios__reservas" aria-live="polite">
+        Solicitudes de reserva: <strong>{{ reservas() }}</strong>
+        <span>(demostración, sin confirmación)</span>
+      </p>
       <div class="rejilla rejilla--3">
         @for (refugio of filtrados(); track refugio.id) {
           <app-tarjeta-refugio
             [refugio]="refugio"
             [senderoNombre]="nombreSendero(refugio.senderoId)"
+            (reservar)="reservarRefugio($event)"
           />
         }
       </div>

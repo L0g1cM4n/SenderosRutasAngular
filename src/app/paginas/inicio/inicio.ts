@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CLUB } from '../../datos/club';
 import { Sendero } from '../../modelos/sendero';
@@ -30,13 +30,14 @@ import { TarjetaSendero } from '../../componentes/tarjeta-sendero/tarjeta-sender
   styleUrl: './inicio.css',
 })
 export class Inicio {
-  private readonly catalogo = inject(CatalogoService);
+  protected readonly catalogo = inject(CatalogoService);
   protected readonly refugios = inject(RefugiosService);
   protected readonly mochila = inject(MochilaService);
   protected readonly recientes = inject(RecientesService);
   protected readonly favoritos = inject(FavoritosService);
 
   protected readonly club = CLUB;
+  protected readonly reservas = signal(0);
   protected readonly cargando = this.catalogo.cargando;
   protected readonly error = this.catalogo.error;
   protected readonly destacados = this.catalogo.destacados;
@@ -62,5 +63,13 @@ export class Inicio {
 
   protected recargarRefugios(): void {
     this.refugios.recargar();
+  }
+
+  protected recargarCatalogo(): void {
+    this.catalogo.recargar();
+  }
+
+  protected reservarRefugio(_id: string): void {
+    this.reservas.update((total) => total + 1);
   }
 }

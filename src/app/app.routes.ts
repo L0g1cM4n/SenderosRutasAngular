@@ -5,12 +5,23 @@ import { favoritosGuard } from './guards/favoritos.guard';
 import { sesionGuard } from './guards/sesion.guard';
 import { refugioResolver } from './resolvers/refugio.resolver';
 import { senderoResolver } from './resolvers/sendero.resolver';
+import { reintentoOCambioDeRuta } from './router/reintento';
 
 export const routes: Routes = [
   {
     path: '',
     title: 'Inicio · Club de Montaña Cumbre',
     loadComponent: () => import('./paginas/inicio/inicio').then((modulo) => modulo.Inicio),
+  },
+  {
+    path: 'inicio',
+    redirectTo: '',
+    pathMatch: 'full',
+  },
+  {
+    path: 'acerca',
+    title: 'Acerca del club · Club de Montaña Cumbre',
+    loadComponent: () => import('./paginas/acerca/acerca').then((modulo) => modulo.Acerca),
   },
   {
     path: 'senderos',
@@ -21,29 +32,36 @@ export const routes: Routes = [
     path: 'senderos/:id',
     title: 'Detalle del sendero · Club de Montaña Cumbre',
     loadComponent: () =>
-      import('./paginas/detalle-sendero/detalle-sendero').then(
-        (modulo) => modulo.DetalleSendero,
-      ),
+      import('./paginas/detalle-sendero/detalle-sendero').then((modulo) => modulo.DetalleSendero),
     resolve: { sendero: senderoResolver },
+    runGuardsAndResolvers: reintentoOCambioDeRuta,
     children: [
       {
         path: '',
+        pathMatch: 'full',
+        redirectTo: 'resumen',
+      },
+      {
+        path: 'resumen',
         title: 'Resumen del sendero · Club de Montaña Cumbre',
         loadComponent: () =>
           import('./paginas/detalle-sendero/resumen/resumen').then((modulo) => modulo.Resumen),
         resolve: { sendero: senderoResolver },
+        runGuardsAndResolvers: reintentoOCambioDeRuta,
       },
       {
         path: 'fotos',
         title: 'Fotografías del sendero · Club de Montaña Cumbre',
         loadComponent: () => import('./paginas/detalle-sendero/fotos/fotos'),
         resolve: { sendero: senderoResolver },
+        runGuardsAndResolvers: reintentoOCambioDeRuta,
       },
       {
         path: 'mapa',
         title: 'Mapa del sendero · Club de Montaña Cumbre',
         loadComponent: () => import('./paginas/detalle-sendero/mapa/mapa'),
         resolve: { sendero: senderoResolver },
+        runGuardsAndResolvers: reintentoOCambioDeRuta,
       },
       {
         path: 'opiniones',
@@ -53,6 +71,7 @@ export const routes: Routes = [
             (modulo) => modulo.Opiniones,
           ),
         resolve: { sendero: senderoResolver },
+        runGuardsAndResolvers: reintentoOCambioDeRuta,
       },
       {
         path: 'planear',
@@ -60,6 +79,7 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./paginas/detalle-sendero/planear/planear').then((modulo) => modulo.Planear),
         resolve: { sendero: senderoResolver },
+        runGuardsAndResolvers: reintentoOCambioDeRuta,
         canDeactivate: [cambiosGuard],
       },
     ],
@@ -67,9 +87,14 @@ export const routes: Routes = [
   {
     path: 'favoritos',
     title: 'Mis senderos favoritos · Club de Montaña Cumbre',
-    loadComponent: () =>
-      import('./paginas/favoritos/favoritos').then((modulo) => modulo.Favoritos),
+    loadComponent: () => import('./paginas/favoritos/favoritos').then((modulo) => modulo.Favoritos),
     canActivate: [favoritosGuard],
+  },
+  {
+    path: 'regiones/:region',
+    title: 'Senderos por región · Club de Montaña Cumbre',
+    loadComponent: () =>
+      import('./paginas/por-region/por-region').then((modulo) => modulo.PorRegion),
   },
   {
     path: 'refugios',
@@ -80,10 +105,36 @@ export const routes: Routes = [
     path: 'refugios/:id',
     title: 'Detalle del refugio · Club de Montaña Cumbre',
     loadComponent: () =>
-      import('./paginas/detalle-refugio/detalle-refugio').then(
-        (modulo) => modulo.DetalleRefugio,
-      ),
+      import('./paginas/detalle-refugio/detalle-refugio').then((modulo) => modulo.DetalleRefugio),
     resolve: { refugio: refugioResolver },
+    runGuardsAndResolvers: reintentoOCambioDeRuta,
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'resumen',
+      },
+      {
+        path: 'resumen',
+        title: 'Resumen del refugio · Club de Montaña Cumbre',
+        loadComponent: () =>
+          import('./paginas/detalle-refugio/resumen/resumen').then(
+            (modulo) => modulo.ResumenRefugio,
+          ),
+        resolve: { refugio: refugioResolver },
+        runGuardsAndResolvers: reintentoOCambioDeRuta,
+      },
+      {
+        path: 'servicios',
+        title: 'Servicios del refugio · Club de Montaña Cumbre',
+        loadComponent: () =>
+          import('./paginas/detalle-refugio/servicios/servicios').then(
+            (modulo) => modulo.ServiciosRefugio,
+          ),
+        resolve: { refugio: refugioResolver },
+        runGuardsAndResolvers: reintentoOCambioDeRuta,
+      },
+    ],
   },
   {
     path: 'guia',
@@ -99,8 +150,8 @@ export const routes: Routes = [
   {
     path: 'contacto',
     title: 'Contacto · Club de Montaña Cumbre',
-    loadComponent: () =>
-      import('./paginas/contacto/contacto').then((modulo) => modulo.Contacto),
+    loadComponent: () => import('./paginas/contacto/contacto').then((modulo) => modulo.Contacto),
+    canDeactivate: [cambiosGuard],
   },
   {
     path: 'login',
@@ -108,10 +159,15 @@ export const routes: Routes = [
     loadComponent: () => import('./paginas/login/login').then((modulo) => modulo.Login),
   },
   {
+    path: 'admin',
+    title: 'Panel de guías · Club de Montaña Cumbre',
+    canActivate: [sesionGuard],
+    loadChildren: () => import('./admin/admin.routes'),
+  },
+  {
     path: 'mapa-3d',
     title: 'Mapa 3D beta · Club de Montaña Cumbre',
     canMatch: [betaGuard],
-    canActivate: [sesionGuard],
     loadComponent: () => import('./paginas/mapa-3d/mapa-3d').then((modulo) => modulo.Mapa3D),
   },
   {

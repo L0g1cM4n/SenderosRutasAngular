@@ -44,3 +44,20 @@
   color: var(--bosque);
   font-size: 1.1rem;
 }
+
+.refugios__reservas {
+  margin-top: -0.4rem;
+  margin-bottom: 1.2rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.refugios__reservas strong {
+  color: var(--bosque);
+  font-size: 1.05rem;
+}
+
+.refugios__reservas span {
+  display: block;
+  font-size: 0.78rem;
+}

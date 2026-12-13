@@ -7,14 +7,14 @@ import { TestBed } from '@angular/core/testing';
 import {
   ActivatedRouteSnapshot,
   RedirectCommand,
-  Router,
   RouterStateSnapshot,
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { Refugio } from '../modelos/refugio';
 import { REFUGIO_PRUEBA } from '../pruebas/fixtures';
+import { RefugiosService } from '../servicios/refugios.service';
 import { refugioResolver } from './refugio.resolver';
 
 const URL = 'datos/refugios.json';
@@ -33,48 +33,81 @@ describe('refugioResolver', () => {
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
-    TestBed.inject(Router);
   });
 
   afterEach(() => {
     http.verify();
   });
 
-  it('resuelve el refugio solicitado', () => {
-    let resultado: Refugio | RedirectCommand | undefined;
-
+  it('resuelve el refugio solicitado', async () => {
     const observable$ = TestBed.runInInjectionContext(() =>
       refugioResolver(rutaConId(REFUGIO_PRUEBA.id), ESTADO),
-    ) as Observable<Refugio | RedirectCommand>;
+    ) as Observable<Refugio | RedirectCommand | null>;
+    const resultado$ = firstValueFrom(observable$);
 
-    observable$.subscribe((refugio) => {
-      resultado = refugio;
-    });
+    await TestBed.tick();
+    http.expectOne(URL).flush([REFUGIO_PRUEBA]);
+    await TestBed.tick();
 
-    for (const peticion of http.match(URL)) {
-      peticion.flush([REFUGIO_PRUEBA]);
-    }
-
-    expect(resultado).toBeInstanceOf(Object);
+    const resultado = await resultado$;
     expect((resultado as Refugio).id).toBe(REFUGIO_PRUEBA.id);
   });
 
-  it('redirige al listado cuando el refugio no existe', () => {
-    let resultado: Refugio | RedirectCommand | undefined;
-
+  it('redirige al listado cuando el refugio no existe', async () => {
     const observable$ = TestBed.runInInjectionContext(() =>
       refugioResolver(rutaConId('no-existe'), ESTADO),
-    ) as Observable<Refugio | RedirectCommand>;
+    ) as Observable<Refugio | RedirectCommand | null>;
+    const resultado$ = firstValueFrom(observable$);
 
-    observable$.subscribe((refugio) => {
-      resultado = refugio;
-    });
+    await TestBed.tick();
+    http.expectOne(URL).flush([REFUGIO_PRUEBA]);
+    await TestBed.tick();
 
-    for (const peticion of http.match(URL)) {
-      peticion.flush([REFUGIO_PRUEBA]);
-    }
-
+    const resultado = await resultado$;
     expect(resultado).toBeInstanceOf(RedirectCommand);
     expect(String((resultado as RedirectCommand).redirectTo)).toContain('/refugios');
+  });
+
+  it('devuelve null ante un error HTTP para que la vista muestre el error', async () => {
+    const observable$ = TestBed.runInInjectionContext(() =>
+      refugioResolver(rutaConId(REFUGIO_PRUEBA.id), ESTADO),
+    ) as Observable<Refugio | RedirectCommand | null>;
+    const resultado$ = firstValueFrom(observable$);
+
+    await TestBed.tick();
+    http.expectOne(URL).flush('fallo', { status: 500, statusText: 'Server Error' });
+    await TestBed.tick();
+
+    await expect(resultado$).resolves.toBeNull();
+    expect(TestBed.inject(RefugiosService).error()).toContain(
+      'No se pudieron cargar los refugios',
+    );
+  });
+
+  it('reintenta la carga y resuelve el refugio tras un error HTTP', async () => {
+    const primera$ = firstValueFrom(
+      TestBed.runInInjectionContext(() =>
+        refugioResolver(rutaConId(REFUGIO_PRUEBA.id), ESTADO),
+      ) as Observable<Refugio | RedirectCommand | null>,
+    );
+
+    await TestBed.tick();
+    http.expectOne(URL).flush('fallo', { status: 500, statusText: 'Server Error' });
+    await TestBed.tick();
+    await expect(primera$).resolves.toBeNull();
+
+    const segunda$ = firstValueFrom(
+      TestBed.runInInjectionContext(() =>
+        refugioResolver(rutaConId(REFUGIO_PRUEBA.id), ESTADO),
+      ) as Observable<Refugio | RedirectCommand | null>,
+    );
+
+    await TestBed.tick();
+    http.expectOne(URL).flush([REFUGIO_PRUEBA]);
+    await TestBed.tick();
+
+    const resultado = await segunda$;
+    expect((resultado as Refugio).id).toBe(REFUGIO_PRUEBA.id);
+    expect(TestBed.inject(RefugiosService).error()).toBeNull();
   });
 });

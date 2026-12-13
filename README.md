@@ -6,7 +6,7 @@ Aplicación web SPA construida con **Angular 22** para explorar rutas de montañ
 
 ## Arranque rápido
 
-Requisitos: Node.js `^22.22.3`, `^24.15.0` o `^26`, npm 11+.
+Requisitos: probado con Node.js `v24.15.0` y npm 11+. `package.json` no declara el campo `engines`, por lo que no hay un rango oficial de versiones.
 
 ```bash
 npm install
@@ -33,34 +33,44 @@ Abre `http://localhost:4200/`.
 | `npm test -- --watch=false` | Pruebas unitarias con Vitest (sin modo vigilancia). |
 | `npm run watch` | Build de desarrollo en modo vigilancia. |
 
+La última ejecución registrada en [`docs/EVIDENCIAS.md`](docs/EVIDENCIAS.md) §9 es de **34 archivos de prueba y 146 pruebas**. El build de producción da **322,49 kB brutos / 86,09 kB de transferencia** y **32 chunks perezosos**.
+
 ## Rutas principales
 
 | Ruta | Contenido |
 | --- | --- |
 | `/` | Inicio, destacados, reto de mochila, refugios y seguridad. |
+| `/inicio` | Redirección a la portada (`pathMatch: 'full'`). |
+| `/acerca` | Página informativa sobre el club. |
 | `/senderos` | Catálogo con búsqueda, filtros y orden sincronizados con la URL. |
 | `/senderos/:id` | Detalle con resumen, fotos, mapa, opiniones y planificación. |
-| `/favoritos` | Rutas guardadas; requiere sesión. |
+| `/regiones/:region` | Senderos filtrados por región. |
+| `/favoritos` | Rutas guardadas; requiere al menos un favorito y avisa si no hay ninguno. |
 | `/refugios` | Listado de refugios cargado con `httpResource`. |
 | `/refugios/:id` | Detalle del refugio con resolver y `RedirectCommand` si no existe. |
+| `/refugios/:id/resumen` | Resumen del refugio (pestaña por defecto). |
+| `/refugios/:id/servicios` | Servicios y agua potable del refugio. |
 | `/guia` | Guía de seguridad y lista de comprobación. |
 | `/ayuda` | Redirección permanente a `/guia` (`pathMatch: 'full'`). |
-| `/contacto` | Formulario de contacto con Signal Forms. |
+| `/contacto` | Formulario de contacto con Signal Forms y guard de cambios. |
 | `/login` | Acceso de demostración y activación de la beta. |
-| `/mapa-3d` | Vista beta protegida con `canMatch`; requiere sesión y beta activa. |
-| `/**` | Página 404. |
+| `/admin` | Panel de guías con `loadChildren` y `sesionGuard`. |
+| `/mapa-3d` | Vista beta protegida solo con `canMatch`; no exige sesión. |
+| `/no-encontrado` | Página 404 explícita. |
+| `/**` | Página 404 para rutas desconocidas. |
 
 ## Estructura
 
 ```text
 src/app/
+  admin/           rutas y panel de guías (carga diferida con loadChildren)
   componentes/     componentes reutilizables (tarjetas, navbar, footer, estados)
   datos/           constantes del club y cuentas demo
-  guardas/         sesion, favoritos, beta y cambios sin guardar
+  guards/          sesión, favoritos por cantidad, beta y cambios sin guardar
   modelos/         tipos TypeScript de senderos, refugios, opiniones y usuarios
-  paginas/         páginas y páginas hijas del detalle
+  paginas/         páginas, detalle del sendero y pestañas hijas del refugio
   resolvers/       resolución de sendero y refugio
-  servicios/       estado con signals, HTTP y persistencia local
+  servicios/       estado con signals, HTTP (httpResource) y persistencia local
 public/
   datos/           JSON de senderos, refugios y opiniones
   imagenes/        SVG de respaldo locales
@@ -74,7 +84,7 @@ docs/              documentación, matriz de requisitos y evidencias
 - [`docs/BITACORA.md`](docs/BITACORA.md): fases, commits y problemas resueltos.
 - [`docs/EVIDENCIAS.md`](docs/EVIDENCIAS.md): resultados reales de tests, build y navegador.
 - [`docs/NOTAS-VERSION.md`](docs/NOTAS-VERSION.md): versiones y compatibilidad.
-- [`docs/MATRIZ-REQUISITOS.md`](docs/MATRIZ-REQUISITOS.md): trazabilidad de los 11 niveles.
+- [`docs/MATRIZ-REQUISITOS.md`](docs/MATRIZ-REQUISITOS.md): trazabilidad de los 99 requisitos de la auditoría.
 
 ## Despliegue
 

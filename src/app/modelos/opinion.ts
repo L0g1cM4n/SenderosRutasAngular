@@ -1,8 +1,10 @@
+export type Estrellas = 1 | 2 | 3 | 4 | 5;
+
 export interface Opinion {
   readonly id: string;
   autor: string;
   /** Puntuación entera entre 1 y 5. */
-  puntuacion: number;
+  puntuacion: Estrellas;
   comentario: string;
   /** Fecha en formato ISO 8601. */
   fecha: string;

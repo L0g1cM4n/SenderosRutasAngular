@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
 
 const CLAVE = 'senderos.recientes.v1';
-const MAXIMO = 5;
+const MAXIMO = 3;
 
 @Injectable({ providedIn: 'root' })
 export class RecientesService {

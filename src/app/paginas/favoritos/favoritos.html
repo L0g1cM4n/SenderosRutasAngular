@@ -31,7 +31,7 @@
     @if (cargando()) {
       <app-indicador-carga mensaje="Cargando tus favoritos…" />
     } @else if (error()) {
-      <app-mensaje-error [mensaje]="error()!" [mostrarReintento]="false" />
+      <app-mensaje-error [mensaje]="error()!" (reintentar)="recargarCatalogo()" />
     } @else if (senderos().length === 0) {
       <app-estado-vacio
         titulo="Todavía no has guardado ningún sendero"

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ETIQUETA_ROL } from '../../modelos/usuario';
 import { AuthService } from '../../servicios/auth.service';
@@ -13,6 +13,8 @@ import { FavoritosService } from '../../servicios/favoritos.service';
   styleUrl: './navbar.css',
 })
 export class Navbar {
+  readonly titulo = input('Senderos');
+
   private readonly router = inject(Router);
   protected readonly auth = inject(AuthService);
   protected readonly favoritos = inject(FavoritosService);

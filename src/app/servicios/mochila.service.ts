@@ -1,11 +1,11 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Service, computed, signal } from '@angular/core';
 
 export interface ObjetoMochila {
   nombre: string;
   listo: boolean;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class MochilaService {
   private readonly _objetos = signal<readonly ObjetoMochila[]>([]);
 

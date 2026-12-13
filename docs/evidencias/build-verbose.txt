@@ -1,0 +1,50 @@
+﻿
+> senderos@2.0.0 build
+> ng build --verbose
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names           |  Raw size | Estimated transfer size
+main-OLLFEJHD.js    | main            | 315.25 kB |                83.98 kB
+styles-JNCBLJNA.css | styles          |   7.24 kB |                 2.11 kB
+
+                    | Initial total   | 322.49 kB |                86.09 kB
+
+Lazy chunk files    | Names           |  Raw size | Estimated transfer size
+chunk-B9h2MtXv.js   | -               |  55.92 kB |                14.17 kB
+chunk-Dtqq4pa9.js   | inicio          |  16.69 kB |                 4.91 kB
+chunk-BPzTG2Gk.js   | planear         |  13.60 kB |                 4.14 kB
+chunk-BQxU-5Pi.js   | guia-seguridad  |  12.53 kB |                 3.75 kB
+chunk-CQsR7phN.js   | senderos        |  10.76 kB |                 3.45 kB
+chunk-ZbscXPe7.js   | opiniones       |  10.32 kB |                 3.47 kB
+chunk-aedOdT7P.js   | login           |   9.93 kB |                 3.19 kB
+chunk-cRispjrA.js   | contacto        |   8.33 kB |                 2.68 kB
+chunk-5bJlkNw_.js   | resumen         |   7.93 kB |                 2.60 kB
+chunk-BkM7LIb7.js   | detalle-refugio |   7.67 kB |                 2.61 kB
+chunk-DLvtN2O6.js   | mapa            |   7.22 kB |                 2.48 kB
+chunk-Cp-oA67b.js   | detalle-sendero |   7.17 kB |                 2.44 kB
+chunk-BTP83xq0.js   | -               |   6.93 kB |                 2.10 kB
+chunk-iFmEpQcK.js   | acerca          |   6.89 kB |                 2.38 kB
+chunk-B-Ntmuud.js   | mapa-3d         |   5.41 kB |                 1.97 kB
+chunk-C3WcJF8j.js   | refugios        |   5.26 kB |                 2.02 kB
+chunk-BhqTtU7q.js   | panel           |   5.13 kB |                 1.93 kB
+chunk-B_-YQ3t5.js   | por-region      |   4.70 kB |                 1.89 kB
+chunk-BSLJcUf5.js   | -               |   4.55 kB |                 1.60 kB
+chunk-BeHbKr-H.js   | favoritos       |   4.33 kB |                 1.72 kB
+chunk-CvGIp8Bx.js   | fotos           |   4.27 kB |                 1.57 kB
+chunk-C7Wk8ofE.js   | no-encontrada   |   3.15 kB |                 1.24 kB
+chunk-ci9KpEOe.js   | -               |   2.17 kB |               939 bytes
+chunk-8IXRtXtC.js   | -               |   2.13 kB |               942 bytes
+chunk-BcRGz1dC.js   | servicios       |   1.72 kB |               803 bytes
+chunk-BKRSswoR.js   | -               |   1.16 kB |               618 bytes
+chunk-BKnS_eJ4.js   | resumen         |   1.11 kB |               600 bytes
+chunk-BXk6Hh9s.js   | -               |   1.06 kB |               560 bytes
+chunk-CRFSknFm.js   | -               | 772 bytes |               772 bytes
+chunk-D83ZN9et.js   | -               | 162 bytes |               162 bytes
+chunk-B8BdRl8B.js   | admin-routes    | 155 bytes |               155 bytes
+chunk-CHHU37Wm.js   | -               | 137 bytes |               137 bytes
+
+Application bundle generation complete. [4.999 seconds] - 2026-12-10T04:53:37.834Z
+
+Output location: C:\Users\julia\OneDrive\Escritorio\senderos\dist\senderos
+

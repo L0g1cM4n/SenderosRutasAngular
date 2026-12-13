@@ -1,11 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
-import {
-  HttpTestingController,
-  provideHttpClientTesting,
-} from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import {
   ActivatedRouteSnapshot,
+  RedirectCommand,
   RouterStateSnapshot,
   convertToParamMap,
   provideRouter,
@@ -13,6 +11,7 @@ import {
 import { Observable } from 'rxjs';
 import { Sendero } from '../modelos/sendero';
 import { SENDERO_PRUEBA } from '../pruebas/fixtures';
+import { CatalogoService } from '../servicios/catalogo.service';
 import { senderoResolver } from './sendero.resolver';
 
 const URL = 'datos/senderos.json';
@@ -37,33 +36,91 @@ describe('senderoResolver', () => {
     http.verify();
   });
 
-  it('resuelve el sendero solicitado', () => {
-    let resultado: Sendero | null | undefined;
+  it('resuelve el sendero solicitado', async () => {
+    let resultado: Sendero | RedirectCommand | null | undefined;
 
     const observable$ = TestBed.runInInjectionContext(() =>
       senderoResolver(rutaConId(SENDERO_PRUEBA.id), ESTADO),
-    ) as Observable<Sendero | null>;
+    ) as Observable<Sendero | RedirectCommand | null>;
 
     observable$.subscribe((sendero) => {
       resultado = sendero;
     });
+    await TestBed.tick();
     http.expectOne(URL).flush([SENDERO_PRUEBA]);
+    await TestBed.tick();
+    await TestBed.tick();
 
-    expect(resultado?.id).toBe(SENDERO_PRUEBA.id);
+    expect((resultado as Sendero).id).toBe(SENDERO_PRUEBA.id);
   });
 
-  it('devuelve null cuando el sendero no existe', () => {
-    let resultado: Sendero | null | undefined;
+  it('redirige a no encontrado cuando el identificador no existe', async () => {
+    let resultado: Sendero | RedirectCommand | null | undefined;
 
     const observable$ = TestBed.runInInjectionContext(() =>
       senderoResolver(rutaConId('no-existe'), ESTADO),
-    ) as Observable<Sendero | null>;
+    ) as Observable<Sendero | RedirectCommand | null>;
 
     observable$.subscribe((sendero) => {
       resultado = sendero;
     });
+    await TestBed.tick();
     http.expectOne(URL).flush([SENDERO_PRUEBA]);
+    await TestBed.tick();
+    await TestBed.tick();
+
+    expect(resultado).toBeInstanceOf(RedirectCommand);
+    expect(String((resultado as RedirectCommand).redirectTo)).toContain('/no-encontrado');
+  });
+
+  it('devuelve null ante un error HTTP para que la vista muestre el error', async () => {
+    let resultado: Sendero | RedirectCommand | null | undefined;
+
+    const observable$ = TestBed.runInInjectionContext(() =>
+      senderoResolver(rutaConId(SENDERO_PRUEBA.id), ESTADO),
+    ) as Observable<Sendero | RedirectCommand | null>;
+
+    observable$.subscribe((sendero) => {
+      resultado = sendero;
+    });
+    await TestBed.tick();
+    http.expectOne(URL).flush('fallo', { status: 500, statusText: 'Server Error' });
+    await TestBed.tick();
+    await TestBed.tick();
 
     expect(resultado).toBeNull();
+    expect(TestBed.inject(CatalogoService).error()).toContain('No se pudieron cargar los senderos');
+  });
+
+  it('reintenta la carga y resuelve el sendero tras un error HTTP', async () => {
+    let primero: Sendero | RedirectCommand | null | undefined;
+
+    const primera$ = TestBed.runInInjectionContext(() =>
+      senderoResolver(rutaConId(SENDERO_PRUEBA.id), ESTADO),
+    ) as Observable<Sendero | RedirectCommand | null>;
+    primera$.subscribe((sendero) => {
+      primero = sendero;
+    });
+    await TestBed.tick();
+    http.expectOne(URL).flush('fallo', { status: 500, statusText: 'Server Error' });
+    await TestBed.tick();
+    await TestBed.tick();
+    expect(primero).toBeNull();
+
+    let segundo: Sendero | RedirectCommand | null | undefined;
+
+    const segunda$ = TestBed.runInInjectionContext(() =>
+      senderoResolver(rutaConId(SENDERO_PRUEBA.id), ESTADO),
+    ) as Observable<Sendero | RedirectCommand | null>;
+    segunda$.subscribe((sendero) => {
+      segundo = sendero;
+    });
+    await TestBed.tick();
+    http.expectOne(URL).flush([SENDERO_PRUEBA]);
+    await TestBed.tick();
+    await TestBed.tick();
+
+    expect((segundo as Sendero).id).toBe(SENDERO_PRUEBA.id);
+    expect(TestBed.inject(CatalogoService).error()).toBeNull();
   });
 });

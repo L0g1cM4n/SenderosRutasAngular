@@ -32,6 +32,8 @@
           <span aria-hidden="true">{{ icono(servicio) }}</span>
           {{ etiqueta(servicio) }}
         </li>
+      } @empty {
+        <li class="chip chip--contorno">Sin servicios</li>
       }
       <li class="chip" [class.chip--contorno]="!refugio().tieneAgua">
         <span aria-hidden="true">{{ refugio().tieneAgua ? '💧' : '🚱' }}</span>
@@ -39,8 +41,13 @@
       </li>
     </ul>
 
-    <a class="btn btn--secundario btn--pequeno" [routerLink]="['/refugios', refugio().id]">
-      Ver refugio
-    </a>
+    <div class="fila tarjeta-refugio__acciones">
+      <a class="btn btn--secundario btn--pequeno" [routerLink]="['/refugios', refugio().id]">
+        Ver refugio
+      </a>
+      <button type="button" class="btn btn--primario btn--pequeno" (click)="solicitarReserva()">
+        Reservar
+      </button>
+    </div>
   </div>
 </article>

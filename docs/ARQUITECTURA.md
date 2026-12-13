@@ -53,7 +53,9 @@ src/
     app.ts / app.html / app.css          shell con skip link, navbar, router-outlet y footer
     app.config.ts                        providers globales
     app.routes.ts                        rutas lazy, títulos, guards y resolvers
+    admin/                               rutas y panel de guías (loadChildren)
     componentes/                         UI reutilizable sin lógica de negocio
+      insignia-distancia/                insignia de distancia con input
       buscador/                          input controlado con model()
       filtros/                           selects con model() y output()
       tarjeta-sendero/                   tarjeta con input.required y output
@@ -64,7 +66,7 @@ src/
       estado-vacio/                      estado vacío con proyección de acciones
       navbar/ footer/                    navegación y pie
     datos/club.ts                        constantes y cuentas demo
-    guardas/                             guards funcionales
+    guards/                              guards funcionales
     modelos/                             interfaces y tipos de dominio
     paginas/                             páginas y páginas hijas
     resolvers/                           ResolveFn
@@ -83,28 +85,37 @@ Todas las páginas se cargan con `loadComponent` y `import()` dinámico. Las rut
 | Ruta | Carga | Guard / resolver |
 | --- | --- | --- |
 | `''` | `Inicio` | — |
+| `inicio` | redirección a `''` | `pathMatch: 'full'` |
+| `acerca` | `Acerca` | — |
 | `senderos` | `Senderos` | — |
 | `senderos/:id` | `DetalleSendero` | `senderoResolver` |
-| `senderos/:id` (hija `''`) | `Resumen` | `senderoResolver` |
+| `senderos/:id` (hija `''`) | redirección a `resumen` | `pathMatch: 'full'` |
+| `senderos/:id/resumen` | `Resumen` | `senderoResolver` |
 | `senderos/:id/fotos` | `Fotos` | `senderoResolver` |
 | `senderos/:id/mapa` | `Mapa` | `senderoResolver` |
 | `senderos/:id/opiniones` | `Opiniones` | `senderoResolver` |
 | `senderos/:id/planear` | `Planear` | `senderoResolver` + `cambiosGuard` |
 | `favoritos` | `Favoritos` | `favoritosGuard` |
+| `regiones/:region` | `PorRegion` | — |
 | `refugios` | `Refugios` | — |
 | `refugios/:id` | `DetalleRefugio` | `refugioResolver` |
+| `refugios/:id` (hija `''`) | redirección a `resumen` | `pathMatch: 'full'` |
+| `refugios/:id/resumen` | `ResumenRefugio` | `refugioResolver` |
+| `refugios/:id/servicios` | `ServiciosRefugio` | `refugioResolver` |
 | `guia` | `GuiaSeguridad` | — |
 | `ayuda` | redirección a `guia` | `pathMatch: 'full'` |
-| `contacto` | `Contacto` | — |
+| `contacto` | `Contacto` | `cambiosGuard` |
 | `login` | `Login` | — |
-| `mapa-3d` | `Mapa3D` | `betaGuard` (`canMatch`) + `sesionGuard` (`canActivate`) |
+| `admin` | `admin.routes.ts` (`loadChildren`) | `sesionGuard` |
+| `mapa-3d` | `Mapa3D` | `betaGuard` (`canMatch`) |
+| `no-encontrado` | `NoEncontrada` | — |
 | `**` | `NoEncontrada` | última ruta |
 
 `withComponentInputBinding()` permite que `id`, `sendero` y `refugio` lleguen como `input()` a los componentes activados. Los resolvers devuelven datos ya listos para la vista.
 
 ### Resolver de sendero
 
-`senderoResolver` usa `CatalogoService.obtenerPorId$()` y transforma `undefined` en `null`. La página muestra un estado vacío si el identificador no existe, sin romper la navegación.
+`senderoResolver` usa `CatalogoService.obtenerPorId$()`. Si el catálogo cargó y el identificador no existe, devuelve un `RedirectCommand` hacia `/no-encontrado`. Si la carga HTTP falla, devuelve `null` para que la vista muestre un estado de error con reintento, sin confundir un fallo de red con un sendero inexistente.
 
 ### Resolver de refugio con `RedirectCommand`
 
@@ -142,16 +153,16 @@ Reglas seguidas:
 
 | Servicio | Responsabilidad | Persistencia |
 | --- | --- | --- |
-| `CatalogoService` | Carga única de senderos, filtros, orden y búsqueda por id. | No |
+| `CatalogoService` | Carga perezosa de senderos con `httpResource`, filtros, orden y búsqueda por id. | No |
 | `RefugiosService` | `httpResource` para refugios, filtros por sendero y consulta para resolver. | No |
-| `OpinionesService` | Carga de opiniones, filtro por sendero, media y alta local. | No (memoria) |
+| `OpinionesService` | `httpResource` de opiniones por sendero, media y alta local. | No (memoria) |
 | `FavoritosService` | Alta, baja, alternancia y limpieza de ids favoritos. | `senderos.favoritos.v1` |
-| `RecientesService` | Historial de hasta 5 rutas vistas. | `senderos.recientes.v1` |
+| `RecientesService` | Historial de hasta 3 rutas vistas, sin repetir. | `senderos.recientes.v1` |
 | `AuthService` | Sesión demo con dos cuentas y roles. | `senderos.sesion.v1` |
-| `MochilaService` | Lista de equipamiento y contador de pendientes. | No |
+| `MochilaService` | Lista de equipamiento y contador de pendientes (`@Service()`). | No |
 | `ConfigService` | Interruptor de la beta del mapa 3D. | No (se reinicia al recargar) |
 
-`CatalogoService` cachea la petición con `shareReplay({ bufferSize: 1, refCount: false })` para que las distintas páginas no repitan la descarga. `RefugiosService` usa `httpResource` y expone `isLoading`, `error`, `hasValue` y `value` a través de señales derivadas.
+`CatalogoService`, `RefugiosService` y `OpinionesService` usan **`httpResource`**: una petición HTTP que expone carga, error y valor como signals. El catálogo y las opiniones activan la petición de forma perezosa; las opiniones reciben el `senderoId` como parámetro. `RefugiosService` añade `defaultValue: []` y `hasValue()` para leer la lista de forma segura antes de la primera respuesta y tras un error.
 
 ## 6. Datos
 
@@ -223,12 +234,27 @@ export const cambiosGuard: CanDeactivateFn<ConCambios> = (componente) => {
 
 | Guard | Tipo | Comportamiento |
 | --- | --- | --- |
-| `sesionGuard` | `CanActivateFn` | Si no hay sesión, redirige a `/login?returnUrl=...`. |
-| `favoritosGuard` | `CanActivateFn` | Igual que el anterior, añade `motivo=favoritos`. |
-| `betaGuard` | `CanMatchFn` | Devuelve `inject(ConfigService).beta()`; si es `false`, la ruta no coincide y cae en `**`. |
-| `cambiosGuard` | `CanDeactivateFn<ConCambios>` | Pregunta con `window.confirm` si hay cambios. |
+| `sesionGuard` | `CanActivateFn` | Si no hay sesión, redirige a `/login?returnUrl=...`. Protege `/admin`. |
+| `favoritosGuard` | `CanActivateFn` | Comprueba que haya al menos un favorito; si no, redirige a `/senderos?aviso=sin-favoritos`. No depende de la sesión. |
+| `betaGuard` | `CanMatchFn` | Devuelve `inject(ConfigService).beta()`; si es `false`, la ruta no coincide y cae en `**`. Protege `/mapa-3d` sin exigir sesión. |
+| `cambiosGuard` | `CanDeactivateFn<ConCambios>` | Pregunta con `window.confirm` si hay cambios. Se aplica a `Planear` y `Contacto`. |
 
 `Login.destinoSeguro()` solo acepta rutas internas que empiezan por `/` y no por `//`, evitando redirecciones abiertas.
+
+### `canMatch` frente a `canActivate`
+
+Ambos guards deciden si una navegación puede continuar, pero actúan en momentos distintos:
+
+- **`CanActivateFn`** se ejecuta cuando la URL **ya ha coincidido** con una ruta. La ruta existe y el router intenta activarla; el guard puede permitir la entrada o devolver un `UrlTree` para redirigir. Es el tipo adecuado cuando la ruta debe seguir existiendo aunque el usuario no tenga permiso, como `/favoritos` o `/admin`.
+- **`CanMatchFn`** se ejecuta **antes** de confirmar que la ruta coincide. Si devuelve `false`, el router ignora esa definición y sigue buscando otras rutas, incluida la comodín `**`. Sirve para activar o desactivar una ruta completa según una condición, como la beta del mapa 3D.
+
+En este proyecto:
+
+- `/mapa-3d` usa `canMatch: [betaGuard]`. Sin beta, la ruta **no existe** para el router y la navegación termina en la página 404. Con beta, se carga `Mapa3D` sin pedir sesión.
+- `/favoritos` usa `canActivate: [favoritosGuard]`. La ruta existe siempre, pero si no hay favoritos se redirige al catálogo con un aviso.
+- `/admin` usa `canActivate: [sesionGuard]`. La ruta existe, pero sin sesión redirige a `/login` conservando el destino.
+
+La diferencia práctica es que `canMatch` **oculta** la ruta (no llega a coincidir) y `canActivate` **protege** una ruta que sí coincide.
 
 ## 9. Interfaz y accesibilidad
 
@@ -247,7 +273,7 @@ export const cambiosGuard: CanDeactivateFn<ConCambios> = (componente) => {
 | Clave | Contenido | Formato |
 | --- | --- | --- |
 | `senderos.favoritos.v1` | ids de senderos favoritos | array de strings |
-| `senderos.recientes.v1` | últimas 5 rutas vistas | array de strings |
+| `senderos.recientes.v1` | últimas 3 rutas vistas, sin repetir | array de strings |
 | `senderos.sesion.v1` | usuario demo | objeto `Usuario` |
 | `senderos.planes.v1` | planes de salida confirmados | array de objetos |
 
@@ -266,5 +292,5 @@ Todos los accesos a `localStorage` están protegidos con `try/catch` y con `isPl
 
 - Las imágenes externas pueden cambiar de URL; el fallback local evita imágenes rotas, pero no garantiza la foto original.
 - La autenticación local no protege datos reales.
-- `httpResource` requiere red para cargar refugios; la interfaz muestra error y reintento.
+- `httpResource` requiere red para cargar senderos, refugios y opiniones; la interfaz muestra error y reintento.
 - Los tests unitarios no sustituyen una prueba E2E completa; la verificación manual se documenta en [EVIDENCIAS.md](EVIDENCIAS.md).

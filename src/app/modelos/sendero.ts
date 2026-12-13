@@ -29,6 +29,8 @@ export interface Sendero {
   /** Coordenadas demostrativas; no representan un lugar real. */
   coordenadas: CoordenadasDemo;
   fotos: FotoSendero[];
+  /** Imagen opcional de portada; los datos actuales usan `imagen` y `fotos`. */
+  foto?: string;
 }
 
 export type CriterioOrden = 'nombre' | 'distancia' | 'duracion' | 'desnivel' | 'dificultad';

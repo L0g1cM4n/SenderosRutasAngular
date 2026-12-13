@@ -1,7 +1,25 @@
-﻿import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { FormField, FormRoot, form, max, maxLength, min, minLength, required } from '@angular/forms/signals';
+﻿import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import {
+  FormField,
+  FormRoot,
+  form,
+  max,
+  maxLength,
+  min,
+  minLength,
+  required,
+  validate,
+} from '@angular/forms/signals';
 import { Sendero } from '../../../modelos/sendero';
-import { Opinion } from '../../../modelos/opinion';
+import { Estrellas, Opinion } from '../../../modelos/opinion';
 import { OpinionesService } from '../../../servicios/opiniones.service';
 import { EstadoVacio } from '../../../componentes/estado-vacio/estado-vacio';
 import { IndicadorCarga } from '../../../componentes/indicador-carga/indicador-carga';
@@ -9,7 +27,7 @@ import { MensajeError } from '../../../componentes/mensaje-error/mensaje-error';
 
 interface ModeloOpinion {
   autor: string;
-  puntuacion: number;
+  puntuacion: Estrellas;
   comentario: string;
 }
 
@@ -40,9 +58,21 @@ export class Opiniones {
       required(camino.puntuacion, { message: 'Indica una puntuación.' });
       min(camino.puntuacion, 1, { message: 'La puntuación mínima es 1.' });
       max(camino.puntuacion, 5, { message: 'La puntuación máxima es 5.' });
+      validate(camino.puntuacion, ({ value }) =>
+        Number.isInteger(value())
+          ? null
+          : {
+              kind: 'puntuacionEntera',
+              message: 'La puntuación debe ser un número entero.',
+            },
+      );
       required(camino.comentario, { message: 'Escribe un comentario.' });
-      minLength(camino.comentario, 10, { message: 'El comentario debe tener al menos 10 caracteres.' });
-      maxLength(camino.comentario, 300, { message: 'El comentario no puede superar 300 caracteres.' });
+      minLength(camino.comentario, 10, {
+        message: 'El comentario debe tener al menos 10 caracteres.',
+      });
+      maxLength(camino.comentario, 300, {
+        message: 'El comentario no puede superar 300 caracteres.',
+      });
     },
     {
       submission: {
@@ -77,7 +107,12 @@ export class Opiniones {
   protected readonly mediaRedondeada = computed(() => Math.round(this.media()));
 
   constructor() {
-    this.servicio.cargar();
+    effect(() => {
+      const sendero = this.sendero();
+      if (sendero) {
+        this.servicio.cargar(sendero.id);
+      }
+    });
   }
 
   protected estrellas(puntuacion: number): string {
@@ -97,7 +132,7 @@ export class Opiniones {
   }
 
   protected reintentar(): void {
-    this.servicio.cargar(true);
+    this.servicio.recargar();
   }
 
   protected errorDe(campo: 'autor' | 'puntuacion' | 'comentario'): string {

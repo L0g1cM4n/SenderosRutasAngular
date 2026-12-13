@@ -57,4 +57,33 @@ describe('Contacto', () => {
       'Mensaje enviado',
     );
   });
+
+  it('detecta cambios sin guardar y los limpia tras un envío válido', async () => {
+    const fixture = TestBed.createComponent(Contacto);
+    fixture.detectChanges();
+    const elemento = fixture.nativeElement as HTMLElement;
+
+    expect(fixture.componentInstance.tieneCambios()).toBe(false);
+
+    escribir(elemento, '#contacto-nombre', 'Ana Montaña');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.tieneCambios()).toBe(true);
+
+    escribir(elemento, '#contacto-correo', 'ana@ejemplo.com');
+    escribir(
+      elemento,
+      '#contacto-mensaje',
+      'Quiero información sobre la ruta del Cañón del Viento.',
+    );
+
+    elemento.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.tieneCambios()).toBe(false);
+
+    escribir(elemento, '#contacto-mensaje', 'Quiero cambiar el mensaje enviado.');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.tieneCambios()).toBe(true);
+  });
 });

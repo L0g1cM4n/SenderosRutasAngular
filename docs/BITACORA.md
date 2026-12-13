@@ -59,7 +59,7 @@ npx @angular/cli@22.3.0 new senderos --directory . --style=css --routing --ssr=f
 
 **Servicios**
 
-- `CatalogoService`: carga única con `shareReplay`, filtros, orden, búsqueda y `obtenerPorId$`.
+- `CatalogoService`: carga perezosa con `httpResource`, filtros, orden, búsqueda y `obtenerPorId$`.
 - `RefugiosService`: `httpResource` para el listado, señales de carga/error y consulta por id.
 - `OpinionesService`: carga, filtro por sendero, media y alta en memoria.
 - `FavoritosService`, `RecientesService`, `AuthService`: estado con signals y persistencia en `localStorage` protegida con `try/catch`.
@@ -91,7 +91,7 @@ npx @angular/cli@22.3.0 new senderos --directory . --style=css --routing --ssr=f
 - `/ayuda` redirige a `/guia` con `pathMatch: 'full'`.
 - La ruta comodín `**` queda en última posición.
 - `withComponentInputBinding()` enlaza `id`, `sendero` y `refugio`.
-- `/favoritos` usa `favoritosGuard`; `/mapa-3d` usa `betaGuard` (`canMatch`) y `sesionGuard` (`canActivate`).
+- `/favoritos` usa `favoritosGuard`; `/mapa-3d` usa solo `betaGuard` (`canMatch`), sin exigir sesión. `/admin` usa `sesionGuard`.
 
 **Formularios**
 
@@ -102,7 +102,7 @@ npx @angular/cli@22.3.0 new senderos --directory . --style=css --routing --ssr=f
 
 **Pruebas**
 
-- 20 archivos de test, 64 tests.
+- 34 archivos de test, 146 tests.
 - Servicios, guards, resolvers, rutas, shell, footer y formularios.
 - `HttpTestingController` en los servicios HTTP, verificando que no quedan peticiones pendientes.
 
@@ -128,11 +128,29 @@ npx @angular/cli@22.3.0 new senderos --directory . --style=css --routing --ssr=f
 - Capturas reales en `docs/evidencias/` (inicio, catálogo y 404).
 - `public/_redirects` para Netlify y `vercel.json` para Vercel.
 - Verificación manual en navegador de rutas, login, favoritos, beta, formularios y guard de cambios.
-- Última ejecución: `npm test -- --watch=false` → 64/64; `npm run build` → correcto.
+- En la ejecución original de esta fase se registró la suite de entonces. Las cifras vigentes están en la sección «Fases de corrección 0–8».
+
+**Commit:** `583980f docs: completar documentacion, evidencias y despliegue SPA`
+
+## Fases de corrección 0–8 (posteriores a la auditoría)
+
+Estas fases corrigen los hallazgos de la auditoría del 3 de diciembre. **No se registraron fechas por fase ni commits nuevos**: los cambios están en el árbol de trabajo. La única fecha documentada es la de la Fase 8 (2026-12-09), en `docs/EVIDENCIAS.md` §9.
+
+| Fase | Avance real |
+| --- | --- |
+| 0 | Corrección de errores visibles: `RedirectCommand` en los resolvers de sendero y refugio, reintento del catálogo y distinción entre fallo de red e identificador inexistente. |
+| 1 | Rutas y páginas ausentes: `/inicio`, `/acerca`, `/regiones/:region`, `/admin` con `loadChildren`, resumen por defecto y pestañas hijas del refugio. |
+| 2 | Guards según la guía: favoritos por cantidad con aviso, mapa 3D solo con beta, `canDeactivate` en Contacto y comparación `canMatch`/`canActivate` en `docs/ARQUITECTURA.md`. |
+| 3 | Componentes y modelos: signal `titulo`, contadores reales, unión `Estrellas`, `foto?`, `@switch` con `@default never`, `InsigniaDistancia`, output `reservar` y `@Service()`. |
+| 4 | Datos y HTTP: catálogo y opiniones con `httpResource`, `defaultValue` y `hasValue()` en refugios, y pruebas de éxito y error 500. |
+| 5 | Validaciones y navegación: enteros en participantes y puntuación, fecha local, enlaces relativos y botón «Volver a la lista». |
+| 6 | Estado y persistencia: recientes limitados a 3 sin repetir, favoritos y sesión protegidos con `try/catch`. |
+| 7 | Pruebas que faltan: menú, tarjeta de refugio con `setInput`, insignia, opinión, `?orden=distancia`, `/fotos`, beta navegando y rutas con `RouterTestingHarness`. |
+| 8 | Evidencias: TS2322/TS2741, archivo erróneo, build con 32 chunks, comparación antes/después y salida textual de 34 archivos / 146 pruebas. Queda pendiente `pruebas.png` y no hay URL publicada. |
 
 ## Estado final
 
 - Aplicación funcional, probada y documentada.
 - Sin `any`, sin `TODO`/`FIXME` en `src` ni en `public`.
 - Build de producción en `dist/senderos/browser`.
-- Repositorio con commits por fase.
+- Repositorio con cinco commits originales (`a50812d`, `b012f3e`, `61cd9d3`, `c7ec396`, `583980f`). Las correcciones de las fases 0–8 están aplicadas pero **no se han confirmado como commits**.

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Planear } from './planear';
 import { SENDERO_PRUEBA } from '../../../pruebas/fixtures';
+import { fechaLocalISO } from '../../../utilidades/fecha-local';
 
 function escribir(elemento: HTMLElement, selector: string, valor: string): void {
   const campo = elemento.querySelector(selector) as
@@ -78,5 +79,39 @@ describe('Planear', () => {
 
     const errores = elemento.querySelectorAll('.error-campo');
     expect(errores.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('usa la fecha local como mínimo del selector', () => {
+    const fixture = TestBed.createComponent(Planear);
+    fixture.componentRef.setInput('sendero', SENDERO_PRUEBA);
+    fixture.detectChanges();
+    const elemento = fixture.nativeElement as HTMLElement;
+
+    const fecha = elemento.querySelector('#plan-fecha') as HTMLInputElement;
+
+    expect(fecha.getAttribute('min')).toBe(fechaLocalISO());
+  });
+
+  it('rechaza un número decimal de participantes', async () => {
+    const fixture = TestBed.createComponent(Planear);
+    fixture.componentRef.setInput('sendero', SENDERO_PRUEBA);
+    fixture.detectChanges();
+    const elemento = fixture.nativeElement as HTMLElement;
+
+    escribir(elemento, '#plan-nombre', 'Ana Montaña');
+    escribir(elemento, '#plan-correo', 'ana@ejemplo.com');
+    escribir(elemento, '#plan-fecha', '2099-12-31');
+    escribir(elemento, '#plan-participantes', '2.5');
+
+    elemento.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const errores = Array.from(elemento.querySelectorAll('.error-campo')).map(
+      (nodo) => nodo.textContent ?? '',
+    );
+    expect(errores.join(' ')).toContain('entero');
+    expect(elemento.querySelector('.confirmacion')).toBeNull();
+    expect(localStorage.getItem('senderos.planes.v1')).toBeNull();
   });
 });

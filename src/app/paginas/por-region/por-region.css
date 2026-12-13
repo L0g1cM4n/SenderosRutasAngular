@@ -1,0 +1,53 @@
+.cabecera-pagina {
+  background:
+    linear-gradient(180deg, rgba(23, 61, 50, 0.92), rgba(23, 61, 50, 0.78)),
+    url('/imagenes/fallback-hero.svg') center / cover no-repeat;
+  color: var(--blanco);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.cabecera-pagina h1 {
+  color: var(--blanco);
+  margin-bottom: 0.6rem;
+}
+
+.cabecera-pagina__texto {
+  max-width: 62ch;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.6rem;
+  color: rgba(221, 235, 221, 0.75);
+  flex-wrap: wrap;
+}
+
+.migas a {
+  color: rgba(221, 235, 221, 0.9);
+}
+
+.region__resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+  color: var(--texto-suave);
+}
+
+.region__resumen p {
+  margin: 0;
+}
+
+.region__resumen strong {
+  font-family: var(--fuente-titulo);
+  font-size: 1.7rem;
+  color: var(--bosque);
+  margin-right: 0.3rem;
+}

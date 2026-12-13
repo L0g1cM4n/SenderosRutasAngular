@@ -1,0 +1,7 @@
+@if (km() < 5) {
+  <span class="insignia insignia--corta">Corta · {{ km() }} km</span>
+} @else if (km() < 10) {
+  <span class="insignia insignia--media">Media · {{ km() }} km</span>
+} @else {
+  <span class="insignia insignia--larga">Larga · {{ km() }} km</span>
+}

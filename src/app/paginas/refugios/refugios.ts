@@ -20,6 +20,7 @@ export class Refugios {
   protected readonly servicio = inject(RefugiosService);
   private readonly catalogo = inject(CatalogoService);
   protected readonly texto = signal('');
+  protected readonly reservas = signal(0);
 
   protected readonly filtrados = computed<readonly Refugio[]>(() => {
     const texto = this.texto().trim().toLowerCase();
@@ -43,5 +44,9 @@ export class Refugios {
 
   protected recargar(): void {
     this.servicio.recargar();
+  }
+
+  protected reservarRefugio(_id: string): void {
+    this.reservas.update((total) => total + 1);
   }
 }

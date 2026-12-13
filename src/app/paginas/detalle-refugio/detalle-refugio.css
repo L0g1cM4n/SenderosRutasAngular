@@ -49,49 +49,43 @@
   margin-bottom: 0.8rem;
 }
 
+.pestanas {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--borde);
+  margin-top: -1px;
+  background: var(--beige);
+  position: sticky;
+  top: var(--nav-alto);
+  z-index: 20;
+}
+
+.pestanas a {
+  padding: 1rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.pestanas a:hover {
+  color: var(--bosque);
+  background: rgba(47, 107, 80, 0.06);
+}
+
+.pestanas a.activa {
+  color: var(--bosque);
+  border-bottom-color: var(--naranja);
+}
+
 .detalle-refugio {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.85fr);
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
-}
-
-.detalle-refugio__principal h2 {
-  margin-top: 2rem;
-}
-
-.detalle-refugio__principal h2:first-child {
-  margin-top: 0;
-}
-
-.detalle-refugio__servicios {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-  gap: 0.8rem;
-}
-
-.servicio {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 1.1rem;
-  text-align: center;
-}
-
-.servicio:hover {
-  transform: none;
-}
-
-.servicio__icono {
-  font-size: 1.7rem;
-}
-
-.servicio--no {
-  opacity: 0.75;
 }
 
 .detalle-refugio__lateral {

@@ -9,6 +9,10 @@ describe('MochilaService', () => {
     servicio = TestBed.inject(MochilaService);
   });
 
+  it('se provee con @Service() como instancia única en la raíz', () => {
+    expect(TestBed.inject(MochilaService)).toBe(servicio);
+  });
+
   it('añade objetos limpios y evita duplicados o vacíos', () => {
     servicio.agregar('  Agua  ');
     servicio.agregar('Agua');

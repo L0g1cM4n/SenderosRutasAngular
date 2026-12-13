@@ -1,0 +1,17 @@
+﻿
+> senderos@2.0.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [4.805 seconds] - 2026-12-10T04:53:16.759Z
+
+
+ RUN  v5.1.2 C:/Users/julia/OneDrive/Escritorio/senderos
+
+
+ Test Files  34 passed (34)
+      Tests  146 passed (146)
+   Start at  23:53:17
+   Duration  7.71s (environment 79%, setup 11%, tests 7%, import 3%, transform 1%)
+

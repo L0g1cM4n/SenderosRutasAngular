@@ -34,6 +34,9 @@
         </div>
 
         <div class="detalle-hero__acciones">
+          <button type="button" class="btn btn--claro" (click)="volver()">
+            ← Volver a la lista
+          </button>
           <button
             type="button"
             class="btn btn--claro"
@@ -43,7 +46,7 @@
           >
             {{ favoritos.esFavorito(ruta.id) ? '♥ En favoritos' : '♡ Guardar favorito' }}
           </button>
-          <a class="btn btn--primario" [routerLink]="['/senderos', ruta.id, 'planear']">
+          <a class="btn btn--primario" routerLink="planear">
             Planificar salida
           </a>
         </div>
@@ -53,21 +56,28 @@
 
   <div class="contenedor">
     <nav class="pestanas" aria-label="Secciones del sendero">
-      <a
-        [routerLink]="['/senderos', ruta.id]"
-        routerLinkActive="activa"
-        [routerLinkActiveOptions]="{ exact: true }"
-      >
-        Resumen
-      </a>
-      <a [routerLink]="['/senderos', ruta.id, 'fotos']" routerLinkActive="activa">Fotos</a>
-      <a [routerLink]="['/senderos', ruta.id, 'mapa']" routerLinkActive="activa">Mapa</a>
-      <a [routerLink]="['/senderos', ruta.id, 'opiniones']" routerLinkActive="activa">Opiniones</a>
-      <a [routerLink]="['/senderos', ruta.id, 'planear']" routerLinkActive="activa">Planear</a>
+      <a routerLink="resumen" routerLinkActive="activa">Resumen</a>
+      <a routerLink="fotos" routerLinkActive="activa">Fotos</a>
+      <a routerLink="mapa" routerLinkActive="activa">Mapa</a>
+      <a routerLink="opiniones" routerLinkActive="activa">Opiniones</a>
+      <a routerLink="planear" routerLinkActive="activa">Planear</a>
     </nav>
   </div>
 
   <router-outlet />
+} @else if (cargando()) {
+  <section class="seccion">
+    <div class="contenedor">
+      <app-indicador-carga mensaje="Cargando el sendero…" />
+    </div>
+  </section>
+} @else if (error()) {
+  <section class="seccion">
+    <div class="contenedor">
+      <app-mensaje-error [mensaje]="error()!" (reintentar)="reintentar()" />
+      <a class="btn btn--secundario" routerLink="/senderos">Volver al catálogo</a>
+    </div>
+  </section>
 } @else {
   <section class="seccion">
     <div class="contenedor">

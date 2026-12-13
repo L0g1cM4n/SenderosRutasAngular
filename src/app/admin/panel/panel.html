@@ -1,0 +1,58 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Migas de pan">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Panel de guías</span>
+    </nav>
+    <p class="antetitulo">Área de administración</p>
+    <h1>Panel de guías</h1>
+    <p class="cabecera-pagina__texto">
+      Zona de gestión del {{ club.nombre }}. Esta ruta se carga de forma diferida y está protegida
+      por <code>sesionGuard</code>.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--beige">
+  <div class="contenedor">
+    @if (usuario(); as persona) {
+      <div class="tarjeta panel__bienvenida">
+        <span class="panel__avatar" aria-hidden="true">{{ persona.nombre.charAt(0) }}</span>
+        <div>
+          <h2>Hola, {{ persona.nombre }}</h2>
+          <p>
+            Has accedido como <strong>{{ etiquetaRol() }}</strong> con el correo
+            <strong>{{ persona.correo }}</strong>. Desde aquí puedes consultar los recursos
+            principales del club.
+          </p>
+        </div>
+        <span class="chip chip--contorno">{{ etiquetaRol() }}</span>
+      </div>
+    }
+
+    <div class="rejilla rejilla--3 panel__accesos">
+      @for (acceso of accesos; track acceso.ruta) {
+        <article class="tarjeta panel__acceso">
+          <span class="panel__icono" aria-hidden="true">{{ acceso.icono }}</span>
+          <h3>{{ acceso.titulo }}</h3>
+          <p>{{ acceso.texto }}</p>
+          <a class="btn btn--secundario btn--pequeno" [routerLink]="acceso.ruta">
+            {{ acceso.etiqueta }}
+          </a>
+        </article>
+      }
+    </div>
+
+    <div class="alerta alerta--info panel__aviso" role="note">
+      <span aria-hidden="true">ℹ️</span>
+      <div>
+        <strong>La seguridad real corresponde al servidor.</strong>
+        <p>
+          Un guard en el navegador organiza la experiencia, pero no protege los datos. En una
+          aplicación real, la API debe validar la sesión y los permisos de cada petición.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

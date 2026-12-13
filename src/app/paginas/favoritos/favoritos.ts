@@ -35,4 +35,8 @@ export class Favoritos {
   protected alternarFavorito(id: string): void {
     this.favoritos.eliminar(id);
   }
+
+  protected recargarCatalogo(): void {
+    this.catalogo.recargar();
+  }
 }

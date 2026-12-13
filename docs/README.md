@@ -17,12 +17,13 @@ SPA Angular 22 con datos estáticos servidos desde `public/datos/` que permite:
 
 - Explorar un catálogo de **8 senderos ficticios** con búsqueda, filtros y ordenación.
 - Consultar el detalle de cada ruta y sus secciones de resumen, fotos, mapa, opiniones y planificación.
-- Guardar favoritos e historial de rutas vistas en `localStorage`.
-- Consultar **6 refugios ficticios** cargados con `httpResource`.
-- Leer y añadir opiniones de ejemplo.
+- Filtrar por región en `/regiones/:region` y volver al catálogo ordenado por distancia.
+- Guardar favoritos e historial de las **3 últimas rutas** vistas en `localStorage`.
+- Consultar **6 refugios ficticios** cargados con `httpResource`, con pestañas de resumen y servicios.
+- Leer y añadir opiniones de ejemplo con puntuación entera.
 - Planificar una salida con un formulario validado y protección frente a cambios sin guardar.
 - Acceder con dos cuentas de demostración y activar una vista beta de mapa 3D.
-- Navegar por una guía de seguridad, una página de contacto y una 404 personalizada.
+- Navegar por una guía de seguridad, una página `/acerca`, una zona `/admin`, una página de contacto y una 404 personalizada.
 
 ## Puesta en marcha
 
@@ -40,7 +41,20 @@ La aplicación queda disponible en `http://localhost:4200/`.
 | Visitante | `visitante@cumbre.demo` | `cumbre2026` |
 | Guía | `guia@cumbre.demo` | `cumbre2026` |
 
-La cuenta de guía se usa para comprobar el rol, pero la vista `/mapa-3d` se controla con la beta de `ConfigService` y con la sesión iniciada.
+La cuenta de guía se usa para comprobar el rol dentro de la aplicación. La vista `/mapa-3d` se controla **solo** con la beta de `ConfigService` (no exige sesión). `/favoritos` se controla por la cantidad de favoritos guardados y `/admin` por la sesión iniciada.
+
+## Rutas destacadas
+
+| Ruta | Descripción |
+| --- | --- |
+| `/inicio` | Redirección a la portada. |
+| `/acerca` | Página informativa del club. |
+| `/regiones/:region` | Catálogo filtrado por región. |
+| `/refugios/:id/resumen` | Resumen del refugio (pestaña por defecto). |
+| `/refugios/:id/servicios` | Servicios y agua potable del refugio. |
+| `/admin` | Panel de guías con `loadChildren` y `sesionGuard`. |
+| `/mapa-3d` | Vista beta protegida por `canMatch`, sin sesión. |
+| `/no-encontrado` | Página 404 explícita. |
 
 ## Comandos de verificación
 
@@ -49,7 +63,7 @@ npm test -- --watch=false
 npm run build
 ```
 
-Resultados reales de la última ejecución: **20 archivos de test, 64 tests superados** y build de producción correcto. Consulta [EVIDENCIAS.md](EVIDENCIAS.md).
+Resultados reales de la última ejecución registrada: **34 archivos de test, 146 tests superados** y build de producción correcto (**322,49 kB brutos / 86,09 kB de transferencia**, 32 chunks perezosos). Consulta [EVIDENCIAS.md](EVIDENCIAS.md) §9.
 
 ## Despliegue estático
 
@@ -83,3 +97,5 @@ No se incluye SSR ni prerenderizado: el proyecto se ha configurado como SPA zone
 - La beta del mapa 3D no se persiste al recargar la página.
 - Los formularios simulan el envío; no envían correos.
 - Las opiniones añadidas se mantienen en memoria durante la sesión de la SPA.
+- La captura `docs/evidencias/pruebas.png` sigue pendiente; existe la salida textual `pruebas.txt`. Ver [EVIDENCIAS.md](EVIDENCIAS.md) §9.8.
+- No hay URL publicada ni despliegue verificado. Ver [EVIDENCIAS.md](EVIDENCIAS.md) §9.7.
